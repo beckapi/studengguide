@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>2027届初三(1)班家长会全指南（手机H5版）</title>
+  <style>
+    :root {
+      --bg: #f2f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sec: #334155;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --mark-bg: #fef08a;
+      --mark-text: #713f12;
+      --reader-size: 15.5px;
+    }
+
+    html.dark {
+      --bg: #0a0f1d;
+      --surface: #141e33;
+      --surface-alt: #1b2845;
+      --border: #263554;
+      --border-strong: #384c73;
+      --text: #f1f5f9;
+      --text-sec: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --mark-bg: #ca8a04;
+      --mark-text: #fefce8;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    mark {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    /* App Shell (centered max-width 520px on desktop preview, full width on phone) */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      position: relative;
+    }
+
+    /* Top App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .app-brand {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .icon-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-sec);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Views */
+    .view-page {
+      display: none;
+      padding: 12px 12px 18px;
+      animation: fadeIn 0.16s ease;
+    }
+    .view-page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0.4; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Card */
+    .m-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+    .m-hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .m-hero-tag {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+    .m-hero h1 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 1.32;
+      font-weight: 800;
+    }
+    .m-hero p {
+      margin: 0;
+      font-size: 12.8px;
+      opacity: 0.92;
+      line-height: 1.55;
+    }
+
+    /* Cards */
+    .m-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .m-card-title {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 2-Col KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+    }
+    .kpi-lbl { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-size: 18.5px; font-weight: 800; color: var(--primary); margin: 2px 0 4px; line-height: 1.2; }
+    .kpi-sub { font-size: 12px; color: var(--text-sec); line-height: 1.45; }
+
+    /* Tags & Alerts */
+    .tag, .todo-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 5px;
+      margin-right: 4px;
+    }
+    .tag-blue { background: var(--primary-soft); color: var(--primary); }
+    .tag-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+
+    .m-alert {
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .m-alert-rose { background: var(--rose-soft); border: 1px solid rgba(225, 29, 72, 0.25); }
+    .m-alert-emerald { background: var(--emerald-soft); border: 1px solid rgba(5, 150, 105, 0.25); }
+    .m-alert-blue { background: var(--primary-soft); border: 1px solid rgba(37, 99, 235, 0.25); }
+
+    /* Touch Checklist */
+    .m-todo {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .m-todo:last-child { margin-bottom: 0; }
+    .m-todo.done {
+      opacity: 0.62;
+      background: var(--emerald-soft);
+    }
+    .m-todo.done .m-todo-txt { text-decoration: line-through; }
+    .m-todo input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      flex-shrink: 0;
+    }
+    .m-todo-txt { font-size: 13.5px; line-height: 1.55; }
+
+    /* 17-Node Vertical Timeline */
+    .v-flow {
+      position: relative;
+      padding-left: 18px;
+    }
+    .v-flow::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+    .v-node {
+      position: relative;
+      padding-bottom: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .v-dot {
+      position: absolute;
+      left: -17px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .v-dot.c-red { background: var(--rose); }
+    .v-dot.c-green { background: var(--emerald); }
+    .v-time {
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--indigo);
+      min-width: 86px;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Point Calculator & Tier Card Viewer */
+    .m-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .m-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sec);
+      margin-bottom: 3px;
+    }
+    .m-field input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+    }
+    .m-field input:focus { border-color: var(--primary); background: var(--surface); }
+    .m-btn-full {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tier-selector {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .tier-9-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .tier-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .tier-cell.total-cell {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .tier-cell-name { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .tier-cell-val { font-size: 18px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .tier-cell.total-cell .tier-cell-val { color: var(--primary); }
+
+    /* Sticky First-Col Scrollable Table */
+    .m-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .m-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 520px;
+    }
+    .m-table th, .m-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .m-table th { background: var(--surface-alt); font-weight: 700; color: var(--text-sec); }
+    .m-table th:first-child, .m-table td:first-child {
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      z-index: 2;
+      text-align: left;
+      font-weight: 700;
+      border-right: 1px solid var(--border);
+    }
+    .m-table th:first-child { background: var(--surface-alt); }
+
+    /* 750 Score Mobile Cards */
+    .m-score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .m-score-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+    .m-score-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    /* Candidate Bar Chart */
+    .m-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 165px;
+      padding: 20px 8px 0;
+      border-bottom: 2px solid var(--border-strong);
+      gap: 14px;
+    }
+    .m-bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .m-bar-rect {
+      width: 100%;
+      max-width: 76px;
+      border-radius: 7px 7px 0 0;
+      background: linear-gradient(180deg, #2563eb, #1e40af);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+      font-weight: 600;
+    }
+    .m-bar-rect.est {
+      background: repeating-linear-gradient(-45deg, #0284c7, #0284c7 7px, #0ea5e9 7px, #0ea5e9 14px);
+    }
+
+    /* Horizontal Pill Strip for Subjects */
+    .pill-strip {
+      position: sticky;
+      top: 49px;
+      z-index: 80;
+      background: var(--bg);
+      padding: 6px 0 10px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .m-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-sec);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .m-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .m-subj-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 13.8px;
+      color: var(--text-sec);
+    }
+    .m-subj-list li { margin-bottom: 7px; }
+
+    /* Transcript Reader */
+    .reader-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .m-search-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .m-search-wrap input {
+      width: 100%;
+      padding: 10px 34px 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .m-search-wrap input:focus { border-color: var(--primary); }
+    .m-search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 15px;
+      display: none;
+    }
+
+    .transcript-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .transcript-header {
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .transcript-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .transcript-index {
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .transcript-title { font-size: 14.5px; font-weight: 800; }
+    .transcript-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .transcript-count { display: none; }
+    .copy-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-sec);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .chevron { font-size: 12px; color: var(--text-muted); transition: transform 0.2s; }
+    .transcript-item.open .chevron { transform: rotate(180deg); }
+    .transcript-body {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .transcript-item.open .transcript-body { display: block; }
+    .transcript-body p {
+      margin: 0 0 13px;
+      font-size: var(--reader-size);
+      line-height: 1.82;
+      color: var(--text-sec);
+      text-align: justify;
+    }
+    .transcript-body p:last-child { margin-bottom: 0; }
+    .transcript-note {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      margin-bottom: 11px;
+    }
+
+    /* Fixed Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bottom-nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 58px;
+    }
+    .b-tab {
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .b-tab .b-ico { font-size: 18px; line-height: 1.1; }
+    .b-tab.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="app-brand">🎓 2027届初三(1)班家长会指南</div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="icon-btn" onclick="switchView('transcripts'); document.getElementById('mSearch').focus();">🔍 搜全文</button>
+        <button type="button" class="icon-btn" id="mThemeBtn">🌙 夜间</button>
+      </div>
+    </header>
+
+    <!-- ================= TAB 1: 概览与待办 ================= -->
+    <section class="view-page active" id="view-home">
+      <div class="m-hero">
+        <div class="m-hero-tags">
+          <span class="m-hero-tag">上海中考改革落地届</span>
+          <span class="m-hero-tag">一模倒计时 2 周</span>
+          <span class="m-hero-tag">录音+PPT全融合</span>
+        </div>
+        <h1>初三家长会核心要点与行动清单</h1>
+        <p>涵盖教导处考招政策、2027届期中点位线、一日在校17节点及班主任与六大学科全部要求。</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-lbl">2027届中考人数</div>
+          <div class="kpi-val">约 16.4 万</div>
+          <div class="kpi-sub">较26届13.8万<strong>激增约2.6万</strong>，无天然保底</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">本校期中关键线</div>
+          <div class="kpi-val">477 / 534.5</div>
+          <div class="kpi-sub">前30%(区重点线)477分；前5%(名额到校)534.5分</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">全科头号痛点</div>
+          <div class="kpi-val" style="color:var(--amber);">爱刷题懒复盘</div>
+          <div class="kpi-sub">几错本/C本/英语错因敷衍，熟题讲四遍仍错</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">每日在校时长</div>
+          <div class="kpi-val" style="color:var(--emerald);">07:20-18:00</div>
+          <div class="kpi-sub">17个紧凑节点近11小时，周末需留半天消化</div>
+        </div>
+      </div>
+
+      <div class="m-alert m-alert-rose">
+        <strong>🚫 老师反复叮嘱的 3 条避坑红线：</strong><br />
+        1. <strong>寒假禁刷最新英语一模卷（新题型）</strong>：下学期学校必考，提前刷靠记忆掩盖真问题。<br />
+        2. <strong>课外历史卷避开近两年一二模</strong>；家长勿盲目网搜外卷加负（优先用周五<strong>拓展群</strong>）。<br />
+        3. <strong>课堂禁偷做补习班卷子</strong>（防漏重点）；在家做题勿频繁打断，<strong>晚饭餐桌不谈成绩</strong>。
+      </div>
+
+      <!-- 13项可打钩清单 -->
+      <div class="m-card">
+        <div class="m-card-title">
+          <span>✅ 家长必办清单（点击打钩保存）</span>
+          <span id="mProgTxt" style="font-size:12.5px;color:var(--emerald);">0 / 13</span>
+        </div>
+
+        <div class="m-todo" data-todo="t1" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-teal">硬件</span><strong>买中考合规带指针手表</strong>（禁数显/电子表），理化跨2小时连考，跨学科平时限15分钟。</div></div>
+        <div class="m-todo" data-todo="t2" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-teal">跨学科</span><strong>核查4份地理填空复习卷</strong>：无课本全靠它，缺漏找同学复印带手写答案版（电子版无答案）。</div></div>
+        <div class="m-todo" data-todo="t3" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-purple">化学</span><strong>查几错纸（重点看下周二22年一模物质检验题）</strong>：须留原错并用<strong>红笔写解析与计算思维外显</strong>（题长可打印，忌只抄答案）。</div></div>
+        <div class="m-todo" data-todo="t4" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-emerald">物/语/英</span><strong>查错题本质量</strong>：物理绿色几错本、语文C本、英语详写错因（忌只写字母C）。</div></div>
+        <div class="m-todo" data-todo="t5" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-rose">历史</span><strong>历史书空白页亲手整理两页</strong>：①题型突破页；②易错注意事项页（留2-5分钟检查）。</div></div>
+        <div class="m-todo" data-todo="t6" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-purple">化学</span><strong>居家检查加默单真默写</strong>：不收单后防孩子只打印看一眼，衔接周一校内默写。</div></div>
+        <div class="m-todo" data-todo="t7" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-amber">语/英</span><strong>每日10分钟文言情景默写 + 盯英语“抄写预警”</strong>（一旦有抄写说明全班默写差，立即督促）。</div></div>
+        <div class="m-todo" data-todo="t8" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-teal">跨学科</span><strong>把关回家作业独立完成</strong>：严禁搜网答，暴露真短板供下学期老师面批。</div></div>
+        <div class="m-todo" data-todo="t9" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-teal">寒假①</span><strong>看完跨学科20分钟专家“空中小课堂”</strong>（前期未看+寒假新发2次）。</div></div>
+        <div class="m-todo" data-todo="t10" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-blue">寒假②</span><strong>英语口考错题反练 + 周五“拓展群”精选卷</strong>（选薄弱/提分科做，上传有详析）。</div></div>
+        <div class="m-todo" data-todo="t11" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-indigo">减负</span><strong>按点位图“保强补弱”</strong>：周末不铺开全科补习，至少留半天纯自主复盘消化时间。</div></div>
+        <div class="m-todo" data-todo="t12" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-emerald">健康</span><strong>严防运动受伤保体育</strong>（免考15分仅得9分且审核严）；餐桌聊趣事，足睡眠防病毒。</div></div>
+        <div class="m-todo" data-todo="t13" onclick="mToggleTodo(this, event)"><input type="checkbox" /><div class="m-todo-txt"><span class="tag tag-rose">网报/心理</span><strong>牢记2027年2.24—3.2中考网报确认</strong>；一模前情绪有小波动立即私信班主任合力化解。</div></div>
+      </div>
+
+      <!-- 在校17节点一日流程 -->
+      <div class="m-card">
+        <div class="m-card-title"><span>⏰ 学生在校一日流程（17节点实录）</span><span style="font-size:12px;color:var(--text-muted);">教室在三楼</span></div>
+        <div class="v-flow">
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">07:20</span><span>到校进教室</span></div>
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">07:20-07:30</span><span>各科收交作业</span></div>
+          <div class="v-node"><span class="v-dot c-green"></span><span class="v-time">07:30-08:00</span><span>早自习</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">08:00-08:40</span><span>第1节课 · 课间过关</span></div>
+          <div class="v-node"><span class="v-dot c-green"></span><span class="v-time">08:40-09:10</span><span>早操（上下三楼）</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">09:10-09:50</span><span>第2节课 · 课间过关</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">10:05-10:50</span><span>第3节课 · 眼保健操</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">11:00-11:45</span><span>第4节课 · 课间过关</span></div>
+          <div class="v-node"><span class="v-dot c-green"></span><span class="v-time">11:45-12:20</span><span>午餐（15分钟吃完跑回找老师过关）</span></div>
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">12:20-12:50</span><span>午自习（<strong>本班基本全排上课</strong>）</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">13:00-13:40</span><span>第5节课 · 课间过关</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">13:55-14:40</span><span>第6节课 · 眼保健操</span></div>
+          <div class="v-node"><span class="v-dot c-green"></span><span class="v-time">14:40-15:10</span><span>活力大课间 · 下楼做操防腰肌劳损</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">15:10-15:50</span><span>第7节课 · 课间过关</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">16:05-16:45</span><span>第8节课 · 课间过关</span></div>
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">16:50-18:00</span><span>晚自习（70分钟）</span></div>
+          <div class="v-node" style="padding-bottom:0;"><span class="v-dot c-green"></span><span class="v-time">18:00</span><span>放学回家（累计在校近11小时）</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: 点位自测与2027届点位表 ================= -->
+    <section class="view-page" id="view-points">
+      <div class="m-card">
+        <div class="m-card-title">
+          <span>🧮 期中成绩点位一键诊断器</span>
+          <button type="button" class="icon-btn" onclick="mClearDiag()">清空</button>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sec);margin-bottom:6px;">
+          基于<strong>2027届本校期中真实点位线（635分满分口径，约478人）</strong>本地测算，不上传任何数据：
+        </div>
+        <div class="m-calc-grid">
+          <div class="m-field"><label>语文(150)</label><input type="number" step="0.5" id="m_c" placeholder="125" oninput="mAutoSum()" /></div>
+          <div class="m-field"><label>数学(150)</label><input type="number" step="0.5" id="m_m" placeholder="112" oninput="mAutoSum()" /></div>
+          <div class="m-field"><label>英语(140)</label><input type="number" step="0.5" id="m_e" placeholder="131.5" oninput="mAutoSum()" /></div>
+          <div class="m-field"><label>物理(70)</label><input type="number" step="0.5" id="m_ph" placeholder="57" oninput="mAutoSum()" /></div>
+          <div class="m-field"><label>化学(50)</label><input type="number" step="0.5" id="m_ch" placeholder="46" oninput="mAutoSum()" /></div>
+          <div class="m-field"><label>跨学科(15)</label><input type="number" step="0.5" id="m_i" placeholder="11" oninput="mAutoSum()" /></div>
+          <div class="m-field"><label>历史(30)</label><input type="number" step="0.5" id="m_h" placeholder="24" oninput="mAutoSum()" /></div>
+          <div class="m-field"><label>道法(30)</label><input type="number" step="0.5" id="m_p" placeholder="25" oninput="mAutoSum()" /></div>
+          <div class="m-field"><label>总分(635)</label><input type="number" step="0.5" id="m_t" placeholder="自动算" /></div>
+        </div>
+        <button type="button" class="m-btn-full" onclick="mRunDiag()">立即诊断优势科与底部提分科</button>
+        <div id="mDiagOut" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:13.3px;"></div>
+      </div>
+
+      <!-- 手机专属：单梯队大字卡片速查器 -->
+      <div class="m-card">
+        <div class="m-card-title"><span>🔎 按梯队大字速查（免横滑）</span></div>
+        <select id="tierSelect" class="tier-selector" onchange="renderTierCard(this.value)">
+          <option value="0">前 2.5%（12人）· 顶尖梯队</option>
+          <option value="1">前 5%（24人）⭐ 名额分配到校(约25-26人)线</option>
+          <option value="2">前 10%（48人）</option>
+          <option value="3">前 15%（72人）</option>
+          <option value="4">前 20%（95人）</option>
+          <option value="5">前 25%（119人）</option>
+          <option value="6" selected>前 30%（143人）🎯 陆行中学(区重点32%)核心线</option>
+          <option value="7">前 35%（167人）🎯 区重点临界区</option>
+          <option value="8">前 40%（191人）</option>
+          <option value="9">前 45%（215人）</option>
+          <option value="10">前 50%（239人）</option>
+          <option value="11">前 55%（262人）</option>
+          <option value="12">前 60%（286人）</option>
+          <option value="13">前 65%（310人）</option>
+          <option value="14">前 70%（333人）</option>
+          <option value="15">前 75%（358人）</option>
+          <option value="16">前 80%（382人）📌 普高统招最低投档参考线</option>
+        </select>
+        <div class="tier-9-grid" id="tierCardGrid"></div>
+      </div>
+
+      <!-- 完整17梯队横滑全表（首列固定） -->
+      <div class="m-card">
+        <div class="m-card-title">
+          <span>📋 2027届期中点位完整总表</span>
+          <span style="font-size:11.5px;color:var(--text-muted);font-weight:500;">← 左右滑动查看 →</span>
+        </div>
+        <div class="m-table-wrap">
+          <table class="m-table">
+            <thead>
+              <tr><th>梯队(人数)</th><th>语150</th><th>数150</th><th>英140</th><th>物70</th><th>化50</th><th>跨15</th><th>历30</th><th>道30</th><th>总635</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>前2.5%(12)</td><td>131</td><td>126</td><td>136</td><td>64</td><td>48</td><td>13</td><td>26</td><td>27</td><td><strong>550.5</strong></td></tr>
+              <tr style="background:var(--indigo-soft);"><td>前5%(24)⭐</td><td>128</td><td>119</td><td>134.5</td><td>60</td><td>47</td><td>12</td><td>25</td><td>27</td><td><strong>534.5</strong></td></tr>
+              <tr><td>前10%(48)</td><td>125</td><td>112</td><td>131.5</td><td>57</td><td>46</td><td>11</td><td>24</td><td>25</td><td><strong>518</strong></td></tr>
+              <tr><td>前15%(72)</td><td>123</td><td>108</td><td>129.5</td><td>55</td><td>45</td><td>11</td><td>23</td><td>25</td><td><strong>504</strong></td></tr>
+              <tr><td>前20%(95)</td><td>121</td><td>103</td><td>127</td><td>54</td><td>44</td><td>11</td><td>22</td><td>24</td><td><strong>496</strong></td></tr>
+              <tr><td>前25%(119)</td><td>119</td><td>98</td><td>125</td><td>51</td><td>44</td><td>10</td><td>21</td><td>23</td><td><strong>487</strong></td></tr>
+              <tr style="background:var(--emerald-soft);"><td>前30%(143)🎯</td><td>117</td><td>93</td><td>123</td><td>50</td><td>43</td><td>10</td><td>20</td><td>22</td><td><strong>477</strong></td></tr>
+              <tr style="background:var(--emerald-soft);"><td>前35%(167)</td><td>115</td><td>90</td><td>121</td><td>48</td><td>42</td><td>10</td><td>19</td><td>22</td><td><strong>463</strong></td></tr>
+              <tr><td>前40%(191)</td><td>114</td><td>87</td><td>118</td><td>46</td><td>41</td><td>9</td><td>18</td><td>21</td><td><strong>450</strong></td></tr>
+              <tr><td>前45%(215)</td><td>112</td><td>83</td><td>115</td><td>45</td><td>40</td><td>9</td><td>18</td><td>20</td><td><strong>435</strong></td></tr>
+              <tr><td>前50%(239)</td><td>110</td><td>79</td><td>111</td><td>44</td><td>39</td><td>9</td><td>17</td><td>20</td><td><strong>423</strong></td></tr>
+              <tr><td>前55%(262)</td><td>108</td><td>76</td><td>107</td><td>42</td><td>38</td><td>8</td><td>16</td><td>19</td><td><strong>411</strong></td></tr>
+              <tr><td>前60%(286)</td><td>106</td><td>70</td><td>102</td><td>40</td><td>37</td><td>8</td><td>15</td><td>18</td><td><strong>396</strong></td></tr>
+              <tr><td>前65%(310)</td><td>104</td><td>65</td><td>95</td><td>39</td><td>35</td><td>8</td><td>15</td><td>17</td><td><strong>379</strong></td></tr>
+              <tr><td>前70%(333)</td><td>102</td><td>62</td><td>89</td><td>37</td><td>33</td><td>7</td><td>14</td><td>16</td><td><strong>361</strong></td></tr>
+              <tr><td>前75%(358)</td><td>100</td><td>57</td><td>81</td><td>35</td><td>31</td><td>7</td><td>13</td><td>16</td><td><strong>342</strong></td></tr>
+              <tr style="background:var(--amber-soft);"><td>前80%(382)📌</td><td>95</td><td>47</td><td>76</td><td>31</td><td>27</td><td>7</td><td>12</td><td>14</td><td><strong>314</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">
+          注：集中会议拍到的“452人表”为教导处演示方法用的上届样张（如甲同学533分案例）；查本届成绩请以上表为准。26届最后4次大考全程稳居前30名的仅15人，请看重相对梯队、淡化单次名次波动。
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: 考招政策图解 ================= -->
+    <section class="view-page" id="view-policy">
+      <!-- 750分构成 -->
+      <div class="m-card">
+        <div class="m-card-title">
+          <span>📐 中考 750 分构成</span>
+          <span class="tag tag-teal">＋综评 50分</span>
+        </div>
+        <div class="m-score-grid">
+          <div class="m-score-box"><div class="m-score-top"><span>语文</span><span style="color:var(--primary);">150分</span></div><div>统一笔试 150分</div></div>
+          <div class="m-score-box"><div class="m-score-top"><span>数学</span><span style="color:var(--primary);">150分</span></div><div>统一笔试 150分</div></div>
+          <div class="m-score-box"><div class="m-score-top"><span>外语</span><span style="color:var(--primary);">150分</span></div><div>笔试115 + 听力25 + <strong>听说10</strong></div></div>
+          <div class="m-score-box"><div class="m-score-top"><span>综合测试</span><span style="color:var(--primary);">150分</span></div><div>物70+化50+跨15+<strong>实验15</strong></div></div>
+          <div class="m-score-box"><div class="m-score-top"><span>道法</span><span style="color:var(--rose);">60分</span></div><div>日常30 + 统一开卷30</div></div>
+          <div class="m-score-box"><div class="m-score-top"><span>历史</span><span style="color:var(--rose);">60分</span></div><div>日常30 + 统一开卷30</div></div>
+          <div class="m-score-box" style="grid-column: span 2;">
+            <div class="m-score-top"><span>体育与健身</span><span style="color:var(--emerald);">30分</span></div>
+            <div>日常考核 15分 ＋ 4月统一测试 15分（<strong style="color:var(--rose);">⚠️一旦运动受伤免考，统考15分只能拿9分，直丢6分！</strong>）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 考生人数增长柱状图 -->
+      <div class="m-card">
+        <div class="m-card-title"><span>📈 上海中考人数激增（2025—2027届）</span></div>
+        <div class="m-bars">
+          <div class="m-bar-col">
+            <strong style="font-size:13.5px;margin-bottom:4px;">12.7万</strong>
+            <div class="m-bar-rect" style="height:62%;">实际参考</div>
+          </div>
+          <div class="m-bar-col">
+            <span class="tag tag-amber" style="margin-bottom:3px;">+1.1万</span>
+            <strong style="font-size:13.5px;margin-bottom:4px;">13.8万</strong>
+            <div class="m-bar-rect" style="height:68%;">实际参考</div>
+          </div>
+          <div class="m-bar-col">
+            <span class="tag tag-rose" style="margin-bottom:3px;">+2.6万(测算)</span>
+            <strong style="font-size:14px;color:var(--rose);margin-bottom:4px;">约16.4万</strong>
+            <div class="m-bar-rect est" style="height:84%;">机构测算</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-around;padding-top:6px;font-size:12.5px;font-weight:700;">
+          <span>2025届</span><span>2026届</span><span style="color:var(--rose);">2027届</span>
+        </div>
+      </div>
+
+      <!-- 三大录取批次志愿数 -->
+      <div class="m-card">
+        <div class="m-card-title"><span>🏛️ 高中招生三大批次与志愿数</span></div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:13px;">
+          <div style="padding:10px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);">
+            <strong>1️⃣ 自主招生</strong><br />
+            • <strong>高中自招</strong>：市重点/市特高自招 <span class="tag tag-indigo">合计2个志愿</span>；优秀体育/艺术骨干 <span class="tag tag-indigo">合计2个志愿</span>；国际课程班和中外合作高中。<br />
+            • <strong>中职自招</strong>：中本贯通 <span class="tag tag-indigo">2个平行</span>；五年一贯/中高职贯通 <span class="tag tag-indigo">合计5个平行</span>；中职提前招生 <span class="tag tag-indigo">3个平行</span>。
+          </div>
+          <div style="padding:10px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);">
+            <strong>2️⃣ 名额分配综合评价</strong><br />
+            • 名额分配到区 <span class="tag tag-indigo">1个志愿</span>（全区竞争）<br />
+            • 名额分配到校 <span class="tag tag-emerald">2个平行志愿</span>（校内竞争，<strong>本校历年约25～26人</strong>）
+          </div>
+          <div style="padding:10px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);">
+            <strong>3️⃣ 统一招生</strong><br />
+            • <strong>1 至 15 平行志愿</strong>（区重点陆行中学本校达线率约前32%）<br />
+            • <strong>征求志愿</strong>（上届本校23人进入；外区13所民办高中仅61名额且<strong>每学期学费4万～10.2万元</strong>；浦东中职8专业仅107名额，部分限女生、中专划线300～400分）
+          </div>
+        </div>
+      </div>
+
+      <!-- 全年关键日程 -->
+      <div class="m-card">
+        <div class="m-card-title"><span>🗓️ 全年考招日程节点表</span></div>
+        <div class="v-flow">
+          <div class="v-node"><span class="v-dot c-green"></span><span class="v-time">2.24—3.2</span><span><strong>网上报名、信息确认【27届已定】</strong></span></div>
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">4月中旬</span><span>中考体育测试（抽签定日）</span></div>
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">4月中下旬</span><span>理化操作、外语听说（模拟考）</span></div>
+          <div class="v-node"><span class="v-dot c-green"></span><span class="v-time">5月6—7日</span><span><strong>学生补报名【27届已定】</strong></span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">5月中旬</span><span>理化操作(15分)、外语听说(10分)正式考</span></div>
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">5月中下旬</span><span>中职自招面试；下旬公布高中自招及名额分配计划</span></div>
+          <div class="v-node"><span class="v-dot c-red"></span><span class="v-time">6月20—21日</span><span>中考笔试（以下为26届日程参考）</span></div>
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">6.23—27日</span><span>23-26网报志愿；<strong>27日书面确认</strong>（当周市重点自招面试）</span></div>
+          <div class="v-node"><span class="v-dot"></span><span class="v-time">7月14—16日</span><span><strong>7月14日中考查分</strong>；15-16日成绩复核</span></div>
+          <div class="v-node" style="padding-bottom:0;"><span class="v-dot"></span><span class="v-time">7月23—26日</span><span>23日查录取结果；24-26日征求志愿</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: 各科重点 ================= -->
+    <section class="view-page" id="view-subjects">
+      <div class="pill-strip" id="mSubjPills">
+        <button type="button" class="m-pill active" onclick="mFilterSubj('all', this)">全部</button>
+        <button type="button" class="m-pill" onclick="mFilterSubj('语文', this)">语文</button>
+        <button type="button" class="m-pill" onclick="mFilterSubj('英语', this)">英语</button>
+        <button type="button" class="m-pill" onclick="mFilterSubj('化学', this)">化学</button>
+        <button type="button" class="m-pill" onclick="mFilterSubj('物理', this)">物理</button>
+        <button type="button" class="m-pill" onclick="mFilterSubj('历史', this)">历史</button>
+        <button type="button" class="m-pill" onclick="mFilterSubj('跨学科', this)">跨学科</button>
+        <button type="button" class="m-pill" onclick="mFilterSubj('体育道法', this)">体育/数/道</button>
+      </div>
+
+      <div class="m-card m-subj-card" data-subj="语文">
+        <div class="m-card-title"><span><span class="tag tag-amber">语文 150分</span> 每日默写与C本复盘</span></div>
+        <ul class="m-subj-list">
+          <li><strong>每天10分钟默写</strong>：复习订在一起的文言词句与情景默写资料。</li>
+          <li><strong>阅读与C本</strong>：重思辨表达，定期复盘初二养成的“C本”（语文错题本），重复盘轻刷题。</li>
+          <li><strong>作文</strong>：重字数与结构，写好整理沉淀为素材。</li>
+          <li><strong>居家二忌</strong>：做题时忌频繁打断/点答案；忌盲目加做校外试卷。</li>
+        </ul>
+      </div>
+
+      <div class="m-card m-subj-card" data-subj="英语">
+        <div class="m-card-title"><span><span class="tag tag-blue">英语 150分</span> 详写错因与寒假禁令</span></div>
+        <ul class="m-subj-list">
+          <li><strong>口考套式练习(10分)</strong>：每周一校内考完当天可查分（账号密码学生都有），<strong>寒假把所有口考错题集中反练</strong>。</li>
+          <li><strong>治心浮气躁</strong>：发卷必写姓名学号、<strong>必圈画关键词句</strong>，看清是粗心还是知识点盲区。</li>
+          <li><strong>治懒于订正（尤其男生）</strong>：禁止只写字母“C”，课内外卷均须<strong>详写错因</strong>。</li>
+          <li><strong>“抄写作业”预警</strong>：平时仅背诵无抄写，<strong>一旦留抄写说明当天全班默写差</strong>，立即督促孩子考纲词组背默！</li>
+          <li><strong>🚫 寒假禁令</strong>：<strong>严禁提前做最新针对新题型的一模卷</strong>（防靠记忆掩盖真问题）；学有余力做学校拓展群或买新题型专项。</li>
+        </ul>
+      </div>
+
+      <div class="m-card m-subj-card" data-subj="化学">
+        <div class="m-card-title"><span><span class="tag tag-purple">化学 50分</span> 红笔几错冲刺 45+</span></div>
+        <ul class="m-subj-list">
+          <li><strong>加默单居家查验</strong>：不收单后防孩子打印答案只看一眼，周一校内默写。</li>
+          <li><strong>几错作业本班垫底警报</strong>：其他新接班40+人数已追平本班，再敷衍头部冲不上 <strong>45+</strong>！</li>
+          <li><strong>黄金标准（下周二查22年一模物质检验几错）</strong>：题长<strong>可打印免手抄</strong> + 留原错供遮盖重做 + <strong>红笔写详析/思维外显</strong>（四选项逐一解析、错项画正确图、归纳产气快慢方法、物质检验思路、定量计算推导逻辑线；薄弱生写方程式注释/现象/公式）。绝不可只抄一遍答案！</li>
+        </ul>
+      </div>
+
+      <div class="m-card m-subj-card" data-subj="物理">
+        <div class="m-card-title"><span><span class="tag tag-emerald">物理 70分</span> 绿色几错本攻坚</span></div>
+        <ul class="m-subj-list">
+          <li>新物理老师接班，启用<strong>绿色小练习本作为几错本</strong>。</li>
+          <li>做过两遍的题学生虽记得，但随堂卷正确率仍低、几错敷衍，老师再三强调家长督促错题复盘。</li>
+        </ul>
+      </div>
+
+      <div class="m-card m-subj-card" data-subj="历史">
+        <div class="m-card-title"><span><span class="tag tag-rose">历史 30+30分</span> 开卷两页秘籍与书写</span></div>
+        <ul class="m-subj-list">
+          <li><strong>基础题两病</strong>：①不审题/只审一半（4分题2原因+2影响漏答，仿写漏积极+消极双面）；②围绕同一点写三四行仍只得1分且后面做不完。</li>
+          <li><strong>难题两病</strong>：①识别不出题型（考时代特征翻书半分钟，瞎编5分钟0分）；②混套上张卷“以一变化为例”格式答“概括多变化”扣一半。</li>
+          <li><strong>小作文仅8～9行</strong>：单面答题纸极紧凑，铁律<strong>“字迹清楚，落笔无悔”</strong>（禁连笔草书、禁修正带和大段划改）。</li>
+          <li><strong>PPT双支柱方案</strong>：<br />
+            （一）历史书空白页<strong>亲手开两页</strong>：1.<strong>整理题型</strong>(破难题)；2.<strong>整理注意事项</strong>(35-38分钟完卷，留2-5分钟核对保基础)。<br />
+            （二）<strong>练习卷</strong>(40分钟限时)+<strong>专题练习本</strong>(标年份卷号二刷对比)；课外<strong>避开近两年一二模卷</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="m-card m-subj-card" data-subj="跨学科">
+        <div class="m-card-title"><span><span class="tag tag-teal">跨学科 15分</span> 指针表15分钟与脑洞纠偏</span></div>
+        <ul class="m-subj-list">
+          <li><strong>考地理+生物真实情境</strong>：无范围、题海无效、<strong>无需校外补课</strong>；理化跨2小时同发，日常限<strong>15分钟（必戴指针手表）</strong>。</li>
+          <li><strong>4分直抄 + 8分问答套路</strong>：慢读圈画A4材料拿稳4分提取分；问答题阅卷八字<strong>“逻辑合理，语句通顺”</strong>，套路<strong>“题目抄一点+自己想一点”</strong>，<strong>必标序号①②</strong>！</li>
+          <li><strong>纠偏超大脑洞</strong>：如萧山机场鸟击题写“搬机场”、“毁农田草地改水泥地”（违背事实与环保），下学期起<strong>面批订正</strong>。</li>
+          <li><strong>三大配合</strong>：①查齐<strong>4份地理填空卷</strong>（缺漏复印同学手写版）；②寒假看完20分钟专家<strong>“空中小课堂”</strong>；③把关作业<strong>独立完成</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="m-card m-subj-card" data-subj="体育道法">
+        <div class="m-card-title"><span><span class="tag tag-indigo">体育/数学/道法</span> 安全与提分提示</span></div>
+        <ul class="m-subj-list">
+          <li><strong>体育防伤保分</strong>：受伤申请免考统考15分仅得9分（丢6分）且审核严；薄弱项目课余可找体育老师加练。</li>
+          <li><strong>数学高区分度</strong>：期中前2.5%为126分、前30%为93分、前50%为79分，若数学滞后于总分点位，结合周五拓展群与模块错题补漏提分空间最大。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: 八段发言原文阅读器 ================= -->
+    <section class="view-page" id="view-transcripts">
+      <div class="m-card" style="padding:12px;">
+        <div class="reader-toolbar">
+          <div class="m-search-wrap">
+            <input type="text" id="mSearch" placeholder="搜索8段老师发言原文（如：几错、一模、寒假）..." />
+            <button type="button" class="m-search-clear" id="mSearchClear" onclick="mRunSearch('')">✕</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span style="font-size:12px;color:var(--text-muted);">字号：</span>
+              <button type="button" class="icon-btn" onclick="setFontSize('15px')">标准</button>
+              <button type="button" class="icon-btn" onclick="setFontSize('17.5px')">大字</button>
+              <button type="button" class="icon-btn" onclick="setFontSize('20px')">特大</button>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="icon-btn" onclick="toggleAllTranscripts(true)">全展开</button>
+              <button type="button" class="icon-btn" onclick="toggleAllTranscripts(false)">全折叠</button>
+            </div>
+          </div>
+          <div id="mSearchInfo" style="display:none;font-size:12.5px;color:var(--amber);font-weight:700;"></div>
+        </div>
+      </div>
+
+      <div id="mTranscriptList">
+        <article class="transcript-item open">
+  <div class="transcript-header" onclick="toggleTranscript(this)">
+    <div class="transcript-title-group">
+      <span class="transcript-index">#01</span>
+      <span class="transcript-title">语文及物理说明</span>
+      <span class="todo-tag tag-amber">班主任转达 &#183; 语文 &amp; 物理开头</span>
+    </div>
+    <div class="transcript-actions">
+      <span class="transcript-count">约 415 字 · 01_语文及物理说明.txt</span>
+      <button type="button" class="btn copy-btn" onclick="copyTranscript(this, event)">📋 复制原文</button>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="transcript-body">
+    <div class="transcript-note">💡 录音衔接提示：本段末尾「物理现在也有一本……」与第 03 段开头「几错本，应该是绿色的那个小练习本……」前后紧接。</div>
+    <div class="transcript-raw-content">
+      <p>每天 10 分钟帮助学生情景默写、文言词句的一个复习。他们好像有一张文言……订在一起纸头的、蛮多的一个复习的默写的内容。好，这是第一样，默写的。</p>
+      <p>好，第二个就是阅读重视思辨和表达，定期复习 C 本，复盘错题。那么这个 C 本应该是他们初二就养成的习惯。那大家会发现了，不同学科它最后落实到的是不是都是复盘错题，而不是让他刷更多的题。语文也是有一个 C 本，那其实应该就是他的错题本，跟化学那个错题本是一样的一个用途。</p>
+      <p>好，第三个就是作文，要重视字数以及结构，以及整理好以后做素材。</p>
+      <p>第四个啊，就是不要在孩子做题的时候频繁打断，比如说“你做到哪啦”，或者批评，或者直接点答案。然后不要盲目的就是额外增加一些，觉得外面我可能拿到了一些比较好的试卷让孩子去做，其实会增加他的学业负担。</p>
+      <p>那么因为我们班那个物理老师之前生病了嘛，所以新接了……有一个新的物理老师接我们班了嘛，家长应该也知道了。那那个物理老师他今天不过来了，但让我跟大家说一下，物理现在也有一本……</p>
+    </div>
+  </div>
+</article>
+<article class="transcript-item">
+  <div class="transcript-header" onclick="toggleTranscript(this)">
+    <div class="transcript-title-group">
+      <span class="transcript-index">#02</span>
+      <span class="transcript-title">英语老师发言</span>
+      <span class="todo-tag tag-blue">英语任课老师</span>
+    </div>
+    <div class="transcript-actions">
+      <span class="transcript-count">约 2074 字 · 02_英语老师发言.txt</span>
+      <button type="button" class="btn copy-btn" onclick="copyTranscript(this, event)">📋 复制原文</button>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="transcript-body">
+    <div class="transcript-raw-content">
+      <p>说一下，今年就是新增了一些练习。一个是增加的是口考的练习，我不知道就是你们和孩子一起有没有查过口考的分数。在学校每周一，我们会训练用套式练习，然后所有的账号啊、网站啊、密码，他们身边都有。所以，那口考练习呢就是说能够利用起来：一个如果现在有时间的话呢，就是比如说周一考好之后，周一就查得到分数，那你后面几天有时间的话就练一练；另外呢，就是过了一段时间之后，你也可以再反着练，比如说寒假有比较空的时间，那你针对性地把做过的所有的这些练习里面出现的错误，再集中地练一练。这是一个变化。</p>
+      <p>那另外第二个呢，就是说我们做的练习，除了和初二一样的、和新教材相关的这些练习之外呢，增加了综合练习。然后最近因为练习比较多，所以从批改的状况当中出现一个什么问题呢？好像仔细度没有以前做题的时候高了，出现了很多不应该失分的地方。那么我后来是复盘他们错误的点，我想了想，可能是因为所有的学科最近都是在做综合练习，那么孩子这个时候一个心态很重要，他心浮气躁了。为什么呢？赶快做完，后面还有一堆练习要做。</p>
+      <p>那么既然出现是这样的一个情况呢，我是建议他们每份练习发下去，我做了两件事提醒：<br />一个，我说写好姓名、学号。然后他姓名学号提醒两遍之后，还有同学是不写。那讲实在话其实是一样的，就是他很急躁嘛，反正老师你在说什么，他可能就过滤，在自己的节奏里面。<br />第二个我提醒的一件事情是什么？圈好关键词、关键句。圈关键词、关键句的目的是什么？到这个时候，就是让他能够静下心来做题的时候，尽量提高你审题的仔细度。还有另外一个呢，至少我能够看到通过你圈画的关键词，我能够知道你为什么错了。然后让他自己也清楚，我到底是错在哪里——到底是粗心问题，刚刚所说的，是不是急躁啦、看题不仔细啦，还是我真的这个知识点不懂。</p>
+      <p>那另外一个呢，是什么问题呢？就是说一般的那个同学，我今天在班级当中也在说，他们一点不抗拒做题，甚至比较喜欢做题。在课余的时候我看他们也在用课本的、课外的练习，一直刷、一直刷。但是呢，就班级当中啊，特别是男孩子（女孩子这一块做得很好），他们喜欢做题，但是不喜欢订正，甚至懒于订正。错了题，然后我给他们的要求和初二其实上次在 PPT 上显示的一样，就是你一定要把你错在哪里详细地去写原因。他们呢，很懒的，就是和上次一样，一个 C 上去，好了，结束。一定要等着我来去找他：“某某某啊，你这个订正没有写理由。”“啊，好的好的，知道了。”我盯着，我催一下，他加两个字；我再催一下，他写一句话。那我不可能每份练习都盯着你去完成一个详细的、写一个详细的理由的。</p>
+      <p>那么我想这一个习惯，不仅仅是针对他课内的这个练习。因为他们做了这么多课外，我也问他们一个问题，我说你做课外的题目，你做这么多你的目的是什么？那目的肯定是你尽量是通过课外的习题提高你的分数。那提高分数的过程当中有一个很关键的问题：你现在碰到有不会的题目了，你肯定是希望下次不错。那怎么不错呢？我肯定是通过详细地写它的原因，找到自己错误的那个点，到底是为什么错了，才能够避免下次不失分。那所以我希望家长也是一样的，看一下他们校内的练习也好，或者课外的练习也好，能够让他们养成一个订正的好习惯，能够充分利用现有的这些学习材料，让他们能够从一个原本的失分点，变成一个他们的进步点。你把错误点避免掉了，你下次能够碰到不失分，那就是一个进步的点。所以还是要关注他错题订正的有效性。</p>
+      <p>然后第三块呢，和初二不同的是，除了同步的那个背诵之外，钉钉群里也发了，就是一个考纲词组的默写。然后默写量比之前是增加了一点，它的持久性上面有点问题的。那个作业上其实我帮他们已经是减少了，不知道你们关注没有。之前一直有一个抄写作业，现在抄写作业是没有了，只有背诵作业。什么时候有抄写作业呢？今天我生气了，全班默写得不是特别好，今天要他抄写。那如果一旦有抄写作业，家长你可以关注一下，说明什么？今天整班默写不是很好，家长可以关注一下自己孩子默写的情况。如果发现孩子近期的默写不是很理想，那希望还是能够在家里起到一个督促的作用。</p>
+      <p>好，那么还有一个呢，就是和孩子商量一下，根据他们现阶段的情况，自己适当地调整一下学习的策略。如果通过默写、通过他的练习，他还是基础相对薄弱的，那么一定要关注他的背默情况，重基础。如果现在看他整体的试卷情况、背诵情况、默写情况没有太大问题，那么要做提高。提高的话，一个我建议，现在因为学校里面有拓展群，可以做一些拓展群的练习；另外一个，就是自己可以到外面购买一些针对新题型的专项训练。</p>
+      <p>还有呢，寒假时间能够利用起来。那么它其实是一个查缺补漏的黄金时期。寒假里面可能会做对应的练习，那么我提醒一下：最新的一模卷不要在寒假里面做，因为下学期学校里面一定会做最新的一模练习的，所以这一份练习一定不要做。因为你做了之后，我上来一点都看不出他到底是怎么样的一个情况。有小孩因为你寒假刷了，他上来还有印象的，他靠记忆在记这些答案。所以这一块一定不要提前做，就是最新的一模针对新题型的这份练习。</p>
+      <p>那其他的话我也不多说了，如果学习上面、英语学习上面有问题的话，可以钉钉上面帮我联系。</p>
+    </div>
+  </div>
+</article>
+<article class="transcript-item">
+  <div class="transcript-header" onclick="toggleTranscript(this)">
+    <div class="transcript-title-group">
+      <span class="transcript-index">#03</span>
+      <span class="transcript-title">物理及化学错题复盘</span>
+      <span class="todo-tag tag-emerald">班主任转达 &#183; 物理续 &amp; 全科错题复盘</span>
+    </div>
+    <div class="transcript-actions">
+      <span class="transcript-count">约 339 字 · 03_物理及化学错题复盘.txt</span>
+      <button type="button" class="btn copy-btn" onclick="copyTranscript(this, event)">📋 复制原文</button>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="transcript-body">
+    <div class="transcript-note">💡 录音衔接提示：本段承接第 01 段末尾关于新任物理老师反馈「绿色几错本」的内容。</div>
+    <div class="transcript-raw-content">
+      <p>几错本，应该是绿色的那个小练习本，也是几错本。那么今天物理老师跟我反馈的是，他们考了一张课堂练习卷，那因为我们班的孩子记性还挺好的，他们考完之后就跟老师说：“啊，有道题我们做过了，而且做了两遍了。”那么物理老师看了一下，他们的正确率其实还是没有很好，而且他们对于物理的这个几错其实……就是也很敷衍。</p>
+      <p>物理老师让我再三强调就是，让家长们要让孩子重视这样一个物理几错作业。那包括我化学的课上在讲一道题的时候，那道题在我们班，我记得我起码讲了第四遍了，那很多同学甚至都不记得我讲过。而能力比较好的同学甚至能翻出来我就在笔记本哪里讲过。这就是差距。那为什么会有这个差距？可能就在于他不去复习的一个结果。</p>
+      <p>OK，所以简单跟家长们说一下，所有的学科其实都要进行一个错题的复盘。OK，好，这是……</p>
+    </div>
+  </div>
+</article>
+<article class="transcript-item">
+  <div class="transcript-header" onclick="toggleTranscript(this)">
+    <div class="transcript-title-group">
+      <span class="transcript-index">#04</span>
+      <span class="transcript-title">历史老师发言</span>
+      <span class="todo-tag tag-rose">历史任课老师</span>
+    </div>
+    <div class="transcript-actions">
+      <span class="transcript-count">约 4299 字 · 04_历史老师发言.txt</span>
+      <button type="button" class="btn copy-btn" onclick="copyTranscript(this, event)">📋 复制原文</button>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="transcript-body">
+    <div class="transcript-raw-content">
+      <p>不能拿到……但是到目前为止，我们几次的随堂练习下来，都是有很大的失分在基础题上。那么基础题几个问题：</p>
+      <p>第一个问题，老生常谈了，但是还是要谈，因为很严重。比如说我们这张卷子上面第四题，它是原本三分的题，我们改成四分题了。四分题里面，它说得清楚的：原因、影响。所以这道题拿到之后，我们是做过同学审题的。审题怎么审？题目下来就想：哦，这道题我要讲两点原因、两点影响，为什么？因为加起来 2+2=4 分。但是呢，我们有的同学第一个，他不看前面的，他“原因和影响”只看到一个词，他就答原因，他就答影响，好，扣一半的分。还有一类同学，他不看分值的。我当时这道题还特意跟他们说的，改成四分题，结果呢有的同学根本看都不看，他答一点原因、一点影响，加起来两分。所以这是一个大题的第一小题，这样子的一个位置，就是一个简单的基础题，但是失分是非常严重，这是一个完全不审题的。</p>
+      <p>那还有同学是其他审题呢？比如说还是这张卷子，第二题是一道最基础的仿写题。那么我们可以看到这张卷子其实班级同学基本上这道题所有同学是十分……失一分。那这一分失在哪里？很简单，跟他们一说立刻全部反应过来的。仿写两句话，后半句“为人类生产生活带来了极大的便利和一定的挑战”——有一点积极影响，有一点消极影响。很多同学不看，他不去分析的，他看到“哦，这要写一句影响”，他就一句影响上去，只有积极，好，消极没有，扣一分。所以说最基本的，为什么我基础题拿不到？就是要么不审题，要么我审题只是审一半。这是一个问题。</p>
+      <p>那第二个问题呢，也是我们班很常见的一个问题，因为同学基本都是很要好的、有这个心的，但是呢努力错了方向。什么问题我们可以看一下，还是以第四题举例。前面讲了对吧？我第四题四分题，两点原因、两点影响，那么就以这两点影响为例。我既然要讲两点影响，那绝对是两个完全不同的点。所以像它的答案你会发现很少，我就答一个“哦，在教育领域有什么影响，在思想领域有什么影响”，好，结束了，我这道题这里两分就拿到了。但是我们很多同学可以看一下这个卷子上，他是又不放心，他又要好，写得密密麻麻。但是他写的所谓的密密麻麻的答案，他就是围绕一个点在写。那我一直跟他们说的，你围绕一个点，你写得再多，你写个三行四行，你还是拿一分。而且你这样子三行四行一写，第一个，试卷的空间不够，你的卷面很难看；第二个，你来不及写后面的东西。所以这是基础题现在最大的一个问题。很多同学他是很要好，答了一大堆，但是他的思路是不够清晰的，导致最后又是失分，又是来不及。那这是目前阶段基础题失分最严重的两个点。</p>
+      <p>接下来我们进入难题。难题呢，也是两个问题。首先难题现在都是我们有大量的训练，主要就是不同的题型，你是要掌握它的答题技巧的。那么很多同学现在已经是卡死在第一步，他什么问题？他识别不出来这是什么题型。比如还是这张卷子的第七题。这张卷子的第七题呢，很多同学拿到这个东西他跟我说他是懵神的。他说：“老师，这里我知道的，他要跟前面仿写格式一样，然后还要我自己编。但是前面这些词好高级啊，我编不出来，所以我拿到这里我就不会做了，我不知道该写什么。”最后两分空空的，一分不剩。但实际上，我讲的时候，跟他们讲一句话就知道怎么做了。我就说看题目在问什么，它其实问的是“折射出在做什么”。所以这道题就是很简单的，这里是秦朝，这里是北魏，它的特征是什么？我们一模一样的笔记，书上是记过的。你识别出来这是什么题型呢，你翻书一抄，半分钟不要就结束了；识别不出来的，他要花个五分钟，绞尽脑汁地去编“我这里要写什么词出来”。所以这也是一个比较大的差距。很多同学他现在是卡死在第一步的，他根本就不知道这是一个什么题型。</p>
+      <p>好，那么第二步，有对题型初步的概念，但是呢记忆有限。他永远只记得我上一张试卷做了什么题，再上一张，再前面的，记不住了。那比如说这张卷子，它的第六题。这个第六题呢，其实已经是在难题里面算基础的题了，应该是大家四分要全部拿全的，它很简单。那么这道题为什么考下来的情况失分很多？很简单，因为在做这张卷子前面，上一张卷子我们刚刚做了这样一道题。这张卷子的这道题“概括变化”，那么肯定不止一个变化，它光概括就要概括好几个点。然后上一张卷子呢刚刚考了一道题说“以一个变化为例”。那么有的同学他拿到这道题他也不审题了，他就觉得这好像是我上一个卷子做过的题，然后把上一个卷子的答题格式，讲一个变化，噼里啪啦全部写进去。好，又是扣掉一半的分数。所以这是一个目前绝大部分同学面临的比较巨大的困难：在难题上，要么他从一开始他就识别不出来这是什么题型；要么就是他识别出来了，然后跟别的题型混在一起，他永远只能记得我最近刚做的卷子上有什么题型，再往前的什么都记不住，或者他就已经没有印象了。因此这是目前我们大部分同学你要突破难题所面临的问题。</p>
+      <p>那么最后一点，是作文。因为我们从初三开始，对于作文的练习是比较多的，所以写写下来呢，在内容方面其实已经好很多了。但是有一个问题，就各位家长可以看一下这个卷子的作文。因为当时呢在发这个卷子的时候，正常情况下我们是有答题纸，或者就算没有答题纸，我也是让他们自己一张纸写作文的。那么这篇也是当时突发奇想的，我就跟同学们说：你这个试卷上面的空格是很少的，你不要另起纸了，你写写看，你在这么少的空格里面，能不能找出地方把这个作文干干净净地写下来？因为你中考批卷老师要看到的是你这样一篇字迹要清楚的作文。</p>
+      <p>那么我们可以看到很多同学，他的这个字、他的这个书写，其实问题是很严重的。因为我们是文科，就说句实在的，文科肯定是书写占优——书写好的占优势的，这个是没有办法的，你的第一印象分就不一样。那么有的同学他的这个字，他可能会有连笔，他可能到时候看都有点看不清，那绝对是吃亏的。所以我给他们的作文的要求就是八个字：字迹清楚，落笔无悔。</p>
+      <p>字迹清楚我刚刚讲过了，连笔的、会有那种草书上来的，你到了中考都是吃亏的，因为批卷老师他看不清。那还有一个“落笔无悔”是什么问题？因为现在还没有养成习惯，很多同学他是能用修正带的，或者他写写就划掉的，那么就导致他的整一张卷子的卷面是非常非常差的。包括说我们到正式的中考的时候，我们历史的答题纸——因为他们今年是新教材还不确定，但是往年都是单面的。他们的答题纸是单面的，那你想，前面有三个大题的题量，然后还要塞一篇作文，那么差不多留给学生写作文的就是八九行。那么我们很多同学他的作文是要冲满分的，他的字肯定是字数要多的，那么他八九行写不下，很多时候他就是要缩在一起写的。那如果你的字不太好看，或者有什么问题，那么到时候是很影响这一个作文的判分的。所以我一直跟他们说，字，我不管你写得好不好看，一定要看清楚。就像各位家长可以看一下，如果你拿到这张卷子，我第一眼看下去我是看不懂他在写什么的。那么到时候批卷老师批这个作文，他也是看不懂这个同学在写什么的，他第一个印象分肯定不管怎么样，就绝对不太会给你打高了。所以这个是绝对要注意的。那么落笔无悔也是的，就八九行的空间，不可能说我落笔了，我写了三行了，我发现我写的东西不对了，我再划掉重写，那剩下的六行根本就不够他们有所发挥的，可能作文都写不完。因此这方面是我从初三开始最近一直在重点训练的，但是效果上是差一点的，因为很多同学这么多年养成习惯了，包括有的可以看得出以前应该是练过字的，但是因为可能现在学业繁忙就退步回去了，太太草了，真的有点看不懂。所以这方面可能家长也要关注一下。</p>
+      <p>好，那么这些就是我讲的现阶段的一些问题。由这些问题呢，就导致了很多同学他的成绩可能是一直不太理想、失分比较多。那我们来讲一下怎么解决，我提供一些建议：</p>
+      <p>首先第一个，我们是开卷考试，所以我是觉得有优势可以利用的。那么我一直是跟同学说，你找历史书上找两页空白的地方做两件事情，但是他们到现在为止做得比较少：<br />一个是难题突破。那我一直跟他们说的，你搞清楚题型。因为我们上课的时候肯定是随讲随记的，那么它可能是散落在历史书六本历史书的各个地方。那么自己再单开一页，历史书上它前面首页、末页是有空白的，你再单开一页，把所有题型定定心心地整理好。那么一直有同学跟我说让我来整，那我也跟他们说了，因为我们是开卷考，你不是背这个东西的，那么我来整理、我来给到大家，就目前来看其实效果不大。你一定是自己整理了，你才脑子里会有这些印象，你考试才翻得到。这是一个。<br />那么第二个也是我这边非常推荐的，因为上届他们试过，还是蛮好用的，就是我要有一页注意事项。很多同学他老是什么问题呢？就是什么单选题、双选题看不清，然后呢哪里的基础我忘记了错了。所以我一直跟他们说，开一页纸，写所有你会犯的错误的注意事项。考试的时候，你就把这一页放在上面。包括我们练到后面，你最好的情况 35 到 38 分钟是可以做完的，剩下的两到五分钟，你就是拿着这一页注意事项你就对：“我单选、双选有没有看错？我哪里有什么问题有没有注意？”那么这样子他做完这一个检查之后交上去，基础的错误就是可以最大限度地规避掉。那么这个我也是交给他们自己整理的，因为每个人的错误不一样嘛，你什么问题自己犯了自己最清楚。所以这两个是我们开卷能够利用得很好的特点，那么家长也可以关注一下，因为确实学业繁忙，很多同学一直拖着不肯做。</p>
+      <p>好，那么第二个，还是题目的复习梳理。那么简单地介绍一下，我们现在历史学科主要就是一个：<br />试卷，像我每周都在给他们随堂在做，那么这个是做整卷练习。因为对于我们这种 40 分钟的小学科来说，你的整卷练习是很重要的，不然时间太短你会来不及的，40 分钟一直是到现在还是有人来不及的。<br />那么第二个就是我们的专题。专题我是让他们做在练习本上，因为我是给他们按类型分类好的，每道题目上面是标好的，这是几几年的一模、几几年的哪套卷子，然后就让他们在上面做，做完了订正。那么这样做是有一个好处就是，标好了是几几年的这个卷子，然后呢他想再复习、再做一遍的时候，他就是可以自己去找出来这是哪一套，我再做一遍，然后我做完之后我再和练习本上这个答案对比一下，看我有没有进步，还是我练习本上的答案和我现在犯的错误又重复了。那这个重复的点，就是一你要解决的，二你可能要写在你的注意事项上面。所以这是我们目前的一个主要的历史的一个情况，主要就两样东西：整卷做练习，练试卷；然后专题我们做在一本练习本上，都是孩子一直带在身边的。</p>
+      <p>那么除此之外，还有一点就是家长这边如果孩子外面他在自己做一些练习的话，尽量避开近两年的一模、二模，因为近两年的二模、一模我们学校里都会做到，就是让孩子没有必要重复去做，可以找往前面一点的。</p>
+      <p>好吧，这个就是我要讲的历史的一些学习情况。</p>
+    </div>
+  </div>
+</article>
+<article class="transcript-item">
+  <div class="transcript-header" onclick="toggleTranscript(this)">
+    <div class="transcript-title-group">
+      <span class="transcript-index">#05</span>
+      <span class="transcript-title">跨学科案例分析林老师发言</span>
+      <span class="todo-tag tag-teal">跨学科案例分析 &#183; 林老师</span>
+    </div>
+    <div class="transcript-actions">
+      <span class="transcript-count">约 4239 字 · 05_跨学科案例分析林老师发言.txt</span>
+      <button type="button" class="btn copy-btn" onclick="copyTranscript(this, event)">📋 复制原文</button>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="transcript-body">
+    <div class="transcript-raw-content">
+      <p>各位家长晚上好，我是这个一班跨学科案例分析的任课老师，我姓林。那么这门学科相信对于每一个家长也好、同学也好，都是一门新的学科，因为它是 2021 年这个上海的中考改革之后，新发生的这样的一门学科。所以第一个，我想跟大家说一下它考什么、怎么考，然后我们再来说怎么复习的事情。</p>
+      <p>那么跨学科案例分析考察的是学生综合运用地理和生命科学核心概念，来解决日常生活当中真实情境问题的这样一门学科。所以考什么？考地理、考生物。</p>
+      <p>第二个，怎么考？它考的是学生的信息提取与处理能力，考的是问题分析与质疑能力、结论阐述与创新能力，其实就是用你已经学过的地理和生命科学的这个知识，来解释日常生活当中的一些现象。所以这个考题可以说是五花八门，没有复习范围。我们从 21 年到现在，每一年的考题都是新的。我们每天都有不断地有各种各样的时事新闻，任何一个新闻点都能够成为我们这个跨学科案例分析的考题。甚至我们在 23 年被称为“最奇葩中考”的那一届，跨学科案例分析考了什么？给你一张中国地图，上面有一些图标，告诉你蜗牛在哪里抓，然后呢让你分析判断，抓蜗牛坐火车还是坐游轮。所以这个考题五花八门，我们无从推测。</p>
+      <p>所以希望大家有这样的一个认知，就是不要试图通过题海战术，存有、抱有希望就是中考的时候我做到一套似曾相识的题，这在我们跨学科案例分析当中是不可能的。所以与其纠结做多少，我觉得我们应该要关注的是通过做，我们能有什么样的一个收获。</p>
+      <p>那么我们的跨学科案例分析是放在我们的一个综合测试笔试过程当中来考的。那么这个综合测试笔试两个小时，一下子发三套试卷：一套物理，一套化学，一套跨学科案例分析。所以我要跟各位家长讲的第一件事情：请大家给同学们去准备一块手表，符合中考条件的、带指针的手表，不要数字显示，不要电子表。因为时间的把控、控制在我们跨学科案例分析、在我们综合测试当中非常重要。</p>
+      <p>以我这门跨学科案例分析来说，标准用时是 20 分钟。那我在日常训练的过程当中，希望同学们把答题时间控制在 15 分钟。为什么？其中的这个信息提取能力有 4 分分值。说直白一点，4 分分值就在题目里面，你抄答案、只要找到答案就可以了。所以仔细地阅读我们的题目情境，然后提取有用信息，这一点非常重要。</p>
+      <p>我让同学们放了一张这个跨学科的练习在大家同学们的桌上，这张练习呢我们是讲了一半，还没有讲完，所以大家离开的时候把这张卷子放在同学的桌肚里面就可以了，下礼拜上课的时候我们还会继续用到。大家可以看到，我们的这个跨学科案例分析情境差不多就是 A4 纸这么一面。这个题目的量也好，包括图表的量也好，都是比较大的。所以我在平时训练当中，要求大家养成的第一个习惯，就是做题的时候圈圈画画，标识重点词句。但是大家可以看到，我们的同学们离这个要求还有点距离。那我们回家作业不计时的情况下，他就对这个题目情境阅读的时候粗粗带过。那碰到考试的时候，两个小时里面他急着要完成物理、化学的情况下，这个读题只会越来越快、越来越粗心，就会出现一些低级错误。所以希望大家如果回去有机会的话，跟同学说好：跨学科案例分析圈画，然后做题目要慢。</p>
+      <p>我们整个的题目大概是 5 到 6 题，其中 3 到 4 题是基础题（填空、选择），然后 1 到 2 题的问答题。其中问答题就占到了 8 分，大家可以看到 4 分一题、4 分一题，有 8 分的这个问答题。所以其实我们训练的重点就在于后面的两项，叫问题分析与质疑能力、结论阐述与创新能力。</p>
+      <p>那么我们的跨学科案例分析没有标准答案。我们去市里面阅卷的时候，标准答案就八个字，叫“逻辑合理，语句通顺”。所以这个不怕大家的脑洞大，就怕答题不规范。所以在日常的这个训练过程当中，我非常注重对大家答题习惯的训练。我上第一节课的时候就跟同学们讲了，跨学科案例分析是有套路的，最后两道问答题叫：题目当中抄一点，自己想一点，然后把两者结合起来。</p>
+      <p>那么我们在日常当中，所以也是着重地进行了这三方面的一个训练：</p>
+      <p>第一个，构建学科知识体系，就是复习地理和生物。那地理是我们初一已经完成了学业考试，所以很多同学对于地理的知识遗忘得比较严重，所以我们这学期一上来半个学期的时间就是复习地理。那复习地理我们每位同学手头是有四张卷子的地理复习资料的，我们半个学期就在讲这四张卷子，而这四张卷子也是我们在复习迎考的时候重要的复习材料。看什么？我们没有书、没有教材，就看这个复习资料。所以这个希望大家回去检查一下同学他的四份地理的复习资料是否完整。我让课代表检查过一轮，但是大家知道东西多嘛，然后小孩子这个忘性大，可能也会遗失。那么遗失的情况下，最好去找同学复印。为什么？因为上面是有答案——填空题，这套复习资料是填空题，上面是有填空的。当时我是跟大家说的，好记性不如烂笔头，跟着我把答案写一遍。但是我这个电子版即使发在群里，也是只有空白的填空题，是不带答案的。所以可以问其他同学来复印一下。那么生物的知识，因为生物是初二刚考的，所以生物我们不做专题复习，我会在每一套练习过程当中把这些知识点融会贯通在其中。大家可以看到我们的第九套试卷复习的就是这个生态系统的知识，我会融会在这里面。</p>
+      <p>然后答题训练三个：一个提取线索，找答案、抄答案；第二个梳理所学的知识点、答题维度，就是你这个现象和地理的什么知识有关，和生物的什么知识有关，这是我们着重要训练的；最后一个是分析阐述能力，语句通顺。现在的小朋友能力可能非常的强，但是这个写出来的答案，确实有一部分同学语句通顺的这个要求还没有达到。所以这个每一次我在批他们的练习的时候，我会用红笔在旁边写上一些提示语，这就是他在答题过程当中所欠缺的。</p>
+      <p>那么最后一个，也是目前我觉得每位同学应该要着重解决的，叫查缺补漏。我们做了十套跨学科练习了，那么通过这十套练习，知道自己的短板在哪：我地理不清楚的，那我复习地理；生物不清楚的，我复习生物；我语句表达、我逻辑不够严谨的，那么我们每次答题的时候，这个逻辑推理线我都会给大家写出来。包括我们在答题的时候，答题习惯很重要：我们这个问答题往往都是需要从不同维度来回答，也就是说一道题要给出两个答案。那你在写的时候，我对他们提的要求是“你把序号写好呀，我的第一个答案是什么，第二个答案是什么”，那么这样老师在评分的时候，你的得分点在哪可以看得更清楚。但是我们有些同学至今为止，这个写序号的习惯还没有能够做到。</p>
+      <p>那么我们跨学科 21 年考试到现在，已经经过了五六轮的考试。那第一点跟大家说明一下：我们学校跨学科案例分析每年的均分大概都在 10 分左右。也就是说，这个零基础的、前面基础比较薄弱的同学，没关系，因为都是新的学科，你从初三捡起来还来得及。毕竟我们跨学科案例分析当中 4 分叫材料线索提取，4 分的分值就在题目当中，所以这个分数是每个人都捡得起来的。</p>
+      <p>那么第二个，对于我们学习好的同学来说，在跨学科案例分析上虽然拉不开差距，但是一分也不能丢。我们这个 15 分，你这个考试丢了 7 分、丢了 8 分，你要从其他学科上面去把它捡起来是很困难的。所以我对这个跨学科案例分析对大家的要求就是：不该丢的分数我们不能丢。所以养成仔细以及规范答题的习惯非常重要。</p>
+      <p>所以接下来从第二学期开始，我会逐步逐步地将作业以面批的方式订正。面批你要知道自己为什么错，每个人我都会问他：“你这道题目为什么会做错？”通过这样的一个面批、个性化辅导的这个过程，我们同学们要知道自己的知识短板或者说答题陋习有哪些，然后再来有针对性地去解决它。这是第一个问题。</p>
+      <p>然后第二个，希望我们各位家长配合的，就是在寒假的时候，我还会每周发线上课堂。前面这个我一直在发，后面学习压力越来越紧张，大家临近考试了，所以我最近呢是断了。而且前面发的这个“空中小课堂”的视频，有些同学也没有能够好好地看。那这件事情的话，我希望寒假里面，大家可以把我前面发的、包括寒假里面我还会发两次，把这些空中小课堂给看好。为什么？就是因为情境五花八门，我做不完，这个情境我是做不完的。但是通过空中小课堂的一个学习，我能够复习一些地理和生物的知识，能够知道一些答题的套路。每个空中小课堂大概 20 分钟左右，是我们区里面、市里面的专家做的，那我相信这些专家的智慧肯定是有可取之处的，所以让同学们寒假里面把这些空中小课堂的内容给他看掉。</p>
+      <p>第二个我希望家长帮我把把关的，就是这个家庭作业独立完成。因为我们的作业网上都有答案，而且甚至有些同学出去补课，这个题目也曾经在外面做过。所以在这个回家作业在做的时候，希望大家帮我把个关，就是独立完成，一定要独立完成。因为你只有自己做了才知道自己错在哪，你没做过的题目你永远也不知道自己的问题出现在哪。</p>
+      <p>然后关于有家长在问，跨学科案例分析要不要去补课？那我是个人认为是这样的：因为我们跨学科案例分析老师的个人命题能力是有限的，因为又是地理又是生物，而且要抓时事情境，所以外面机构的资源跟我们校内老师的资源是一样的。我们手头有什么？有这五年来 16 个区的一模、二模加中考卷。那我们也是对这些题目进行了归类，我们这个合并同类项进行了归类，所以每套做的卷子其实是有不同的知识的一个侧重点的。所以靠校内的每周一节课 40 分钟时间，我们跨学科拿到 10 分，我觉得问题是并不大的。除非有些同学可能生病啊，上课来得比较少，那这个可能回家的时候要自己花力气。其他同学只要正常的在上课，而且能独立完成作业、完成订正的话，我觉得课内的这个时间、在校的时间已经是足够了、已经是可以了。因为就我所知的某些私立学校，他们跨学科案例分析可能只在第二学期才上，他都没有第一学期的课，比我们要少了一半，所以这个课内的时间对大家来说是够的。</p>
+      <p>然后一班的同学，这个最大的问题：脑洞太大！这个思路五花八门，但是有些脑洞的话不符合常识、不符合事实逻辑。就像大家拿到的这个“练习十”，它这道题目考的是杭州的萧山机场，说萧山机场鸟撞飞机、鸟击事件频发，然后让你对这个现象提出有效建议并说明理由。我们的同学，很多同学会怎么写呢？“把机场搬了！”其实这个萧山机场已经建好了，这是既成事实，那么让你给这个事实提出建议，你不能本末倒置把机场去搬掉。包括有同学会写“把农田毁了，把草地改成水泥地”，因为鸟类会以草、种子、昆虫为食，所以他建议把草地全改成水泥地。那这是不符合我们生态环保的这个大前提的。所以一班的同学这个问题都不大，他们的脑洞我会一个一个地给他们缝缝补补——能用的没问题，但有些不符合逻辑的，我会通过个性化的辅导把他改过来。那么其他的，按部就班跟着我们的节奏往下走就可以了。</p>
+      <p>好吧，感谢各位家长。</p>
+    </div>
+  </div>
+</article>
+<article class="transcript-item">
+  <div class="transcript-header" onclick="toggleTranscript(this)">
+    <div class="transcript-title-group">
+      <span class="transcript-index">#06</span>
+      <span class="transcript-title">化学老师发言</span>
+      <span class="todo-tag tag-purple">化学任课老师（班主任）</span>
+    </div>
+    <div class="transcript-actions">
+      <span class="transcript-count">约 3089 字 · 06_化学老师发言.txt</span>
+      <button type="button" class="btn copy-btn" onclick="copyTranscript(this, event)">📋 复制原文</button>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="transcript-body">
+    <div class="transcript-raw-content">
+      <p>那么我们班还是做得比较好的，加默单他们都有在好好地默写。但因为现在这个就是，官方要求这种资料我们不能上传嘛，那我其实以前上传也、其实这个操作也不是很好，所以孩子们这学期开始就不太……哦不是几错，就默写单不太收了。那有些孩子就会钻空子，就不默了，就看一眼，他就把正确答案打印下来看一眼，但是他的默写效果其实是不好的。所以希望家长能够在家里还是督促孩子完成这样一个默写单，那么家长起到一个查孩子有没有把这个默写单完成的一个效果就可以了。然后呢我们周一都会在学校里会默的，那么督促孩子们把这个默写落实到位。啊，这是一个加默单的作业。</p>
+      <p>好，然后就是我们在初三开始的一个几错作业、几错作业。那么对于我们班的孩子来说，这份几错作业——我是在初三又新接了两个班啊，一个三班、一个八班——几错作业我们班是做得最不好的。啊最不好的。那怎么说呢？因为我们班小朋友比较机灵嘛，他觉得这项作业可能花费很久：“我明明在我的考卷上已经有了很完整的解析过程了，我为什么还要在一张纸上再把它还原一下呢？”所以我班的几错作业做得并不好。那么家长也可以在桌面上翻翻你孩子有没有这样一份几错纸，你可以先看看一下。那对于一些啊我们班比较机灵的男生啊，他做的啊，非常的随意，非常的随意。</p>
+      <p>好，那怎么评价这份几错作业它是有效的呢？简单地跟家长们来分享一下啊。</p>
+      <p>那首先第一个，我的解析过程就是最重要的。那么这个解析过程首先第一个，对能力比较薄弱的孩子来说啊，就是基础知识，它主要就是个知识点的复习；那么对于能力比较好的孩子来说，它就是个思维外显的过程，就是这道题我到底是怎样的一个思考路径以及解题方法。</p>
+      <p>那么这给大家展示一下我们一道课堂讲的例题，课堂讲的例题。啊是在我们综合活动课上，这道例题的原题啊。那么孩子们的书写就是首先第一个会抄好原题，啊然后这边会有错题，就是原先的错误。OK，然后再把正确答案写好。为什么要有原先的错误？因为孩子们，几错我最终呢是下次用，那么孩子下一次其实我、我的要求是让他把答案遮掉然后再做一遍，那他很可能做的答案跟上一次是一模一样的。那我就需要让他知道自己错在哪里，是不是跟上次一样，那看看他最近视听其实有改进。OK，好，这是原来的错误。那最重要的过程其实是在这儿的、红笔的地方的一个解析过程。那么这道题我们在解的时候，其实四个选项是我重点解析的过程，那家长们也能看到：这个作业并不来自于我们一班的几错啊，来自于其他三班和八班孩子的作业。OK，那非常清楚地把四个选项解析到位了。那这道题答案是 B、D 的啊，B、D 的多选。</p>
+      <p>好，然后同样一个孩子也是这道题的解析。那我们会发现 C 选项是错误的，那这，孩子就把 C 选项我课上也讲了，他把 C 选项的正确图像也画出来了。那我们说中考其实就是考这些能力，啊这道题为什么错、那它正确的图像是什么，那孩子就把它的这个解析过程就很好地再书写了一遍，我相信他肯定真实地掌握好了。OK，这是这道题。</p>
+      <p>好，然后再来一道我们是专题八，就是一个小的课堂练习，那这道题其实错误率非常的高。啊，这是我们的实验目的。好，在讲这个实验目的的时候，也就是我上课讲的重点，我说：“那这个实验目的我们怎么达到？”那这就有一个我们的一个重点，就是“如何比较产生气体的快慢”，也就是我这道题的解题重点。那么好的孩子，就会在这个实验目的的下方归纳好了这个比较产生气体快慢的方法，那他下一次肯定也就会运用了。但我们班的很多孩子其实是没有这一步的，是没有这一步的，家长可以回去看看看，做啊。</p>
+      <p>好，那再来，又是一道 22 年的一模真题，那这又是一个啊，我们物质检验的一个专题复习的内容。那这道题我们班还没有讲，那这道题正好可以作为大家去——啊我会可能让他们周二可能几错，大家可以周二看一下。那这个我们重点复习就是物质检验的模块。那这位同学啊，就是我不记得是三班还是八班的一个孩子啊，这道题就是拉开差距的一道考题。好，这个孩子把这个解题过程、物质检验一般思路就整理在了上面。当他整理的过程中，我相信他肯定掌握了 80%，他下次再复习他肯定就完全掌握了。OK。好，然后这是他下面的一个别的一个计算过程，这个我们叫定量计算的过程。OK，那大家也能看到这个孩子其实是非常认真在做。</p>
+      <p>好，同样这道题，虽然这个孩子可能图像也画得不是很好的、字其实也没那么端正啊，但是他把我们这个定量计算的这个思维的过程全部外显了，这样一步步、一步步怎么样推出来，就是我上课的逻辑线，他都复盘了。那么他下一次这道题其实蛮难的，他下一次要再做再看的时候，其实他如果做不出来，他看他这个思维外显的过程，他都能再一次解出来。OK，这是第二个孩子的作业。</p>
+      <p>好，第三个孩子的作业大家看可能密密麻麻写。好，在这儿又是他一个计算过程的外显内容。啊，我们班的孩子，那家长可以把这道题作为样本，你可以回家看看他下周的那张几错，我会让他们每道题都……这道题肯定会几的，家长可以看一看：孩子有没有达到这样一个标准？有没有达到这样一个标准？OK。</p>
+      <p>好，那么对于能力比较薄弱的孩子来说，那么是不是几错作业对他的要求很高？确实，按刚刚的标准来说确实要求很高。但是对于能力——可能基础知识不太扎实的同学也可以有所获，比如说，他就把基本化学方程式写一下，对吧，左侧的这个注释；或者把现象复习一下，就像加默单一样对不对，在情境中的加默单的运用；还有这边，我们一个计算公式的复习。那对孩子来说其实也是有所收获的。所以我们啊，那比如再给大家看一个，啊这也是个能力比较好的同学啊。嗯，大家看到了他自己都圈了，啊圈起来然后打了个五角星，这就是他归纳的一个核心知识点。核心知识点。OK，那这些几错均来自于其他班，没有我们班的版本，啊没有我们班的。</p>
+      <p>OK，好，那这又有一个作业。那按刚刚我给大家介绍几错的一个思路、复习的过程，大家觉得这样子做也是我想要的吗？这样子。大家看到了啊，他红色的订正了对吧，他也没有原来的答案，好，然后就把答案再写了一遍。那其实他根本就没有收获更多的东西，因为这个答案其实他在考卷上都有了，对不对？所以那小朋友首先第一个我肯定他态度很认真，但是这样一份几错作业他可能……我觉得他打底要做 10 分钟，那这 10 分钟对他来说可能其实就是没有什么效果的一点时间，因为他只把答案写了一遍，这并不是我想要的。</p>
+      <p>所以家长能够认同一下我们这样的一个几错作业。那么有家长会说：“对啊，几错作业题目其实要抄很久。”对的，你可以不抄，你可以去打印下来，重要的是过程解析。我们班也有一些同学直接打印题目的，可以的，家长们可以课后交流一下。我们最重要的就是红笔书写的那个过程。</p>
+      <p>OK，那么我们的班的作业，那么默写单其实大家都很好，最重要的就是几错作业，希望家长也能够回去跟孩子好好沟通，因为我在课上跟他们说了很多。他们貌似懂了，又貌似没懂，就是几错作业做上来依旧不是很理想。啊这是针对我作为我们班的化学任课老师，给家长们分享的一个、一些学科建议。</p>
+      <p>好，然后因为我们班孩子化学学习还是相对……之前因为初二我一直带过来嘛，基础知识也是比较好的，那已经开始一模的一个进行一个类似于刷题的过程了。那么我跟我其他两个新接的班——其他两个新接的班其实一开始状态不是很好，那么现在比如说有个班级的 40 分超常的，跟我们班其实差不多了。也就是说如果我们班的孩子对几错作业依旧是保持这个比较敷衍的状态，就是说头部的孩子跟人家就没有差距了。因为小朋友通过这样几错，他的 40 分以上的能力会越来越高，而我们班在这一块如果薄弱的话，之后他可能 45+ 是冲不上去的。所以希望家长们可以好好督促孩子完成这份作业。</p>
+      <p>OK，这是作为学科老师跟大家的一些建议。</p>
+    </div>
+  </div>
+</article>
+<article class="transcript-item">
+  <div class="transcript-header" onclick="toggleTranscript(this)">
+    <div class="transcript-title-group">
+      <span class="transcript-index">#07</span>
+      <span class="transcript-title">班主任总结发言</span>
+      <span class="todo-tag tag-indigo">一班班主任 &#183; 班级总结</span>
+    </div>
+    <div class="transcript-actions">
+      <span class="transcript-count">约 4178 字 · 07_班主任总结发言.txt</span>
+      <button type="button" class="btn copy-btn" onclick="copyTranscript(this, event)">📋 复制原文</button>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="transcript-body">
+    <div class="transcript-raw-content">
+      <p>然后道德与法治和历史的考试平时的 30 分是没有的，然后还有体育是没有的。OK。以及他们的时间节点我不介绍了，因为我看到教导处的老师已经分享过时间节点了。</p>
+      <p>好，那再给同学们、再给家长们看一下期中成绩的一个点位。总共考了八门，我们把它全部拆开来了啊。好。然后这就是刚刚所有的学科。那么点位图之前没有给家长分享，家长可以拍啊。这个点位图是什么意思？就是说在这个年级的点位中，落到这个点位，这个孩子的各个学科的一个成绩，各个学科的成绩。你可以跟着孩子那张成绩单，你去看看，你看看孩子到底是哪门学科对他来说是他的薄弱点。</p>
+      <p>OK。好，然后就是后面的。好，那也跟家长们分析一下就是，我们这几年陆行中学大家知道是个区重点，那么我们学校的一个达线率是每年在 32% 的点位左右。32% 的点位左右，啊 32% 的点位，差不多在将近 150 几个人的点位。OK。所以有可能你孩子可能成绩没有那么好，但他点位只要在那里，就是说我觉得他也是能够保底的。OK。好，这边简单跟家长们分享一下。</p>
+      <p>好，那么因为家长们现在其实看到的就是一个期中考试的点位，包括家长们其实在最近应该如果孩子愿意给你看的话，他应该能看到很多课堂上的小练习。那么小练习上你反映出来的其实就是这孩子的一个哪个模块有问题，而不是说他整个学习的一个情况最近是不是好不好。因为他可能很卖力了，但是他这个模块的知识点可能就没有掌握。所以我们阶段性的练习就是希望帮他查漏补缺，然后如果他这个模块不好，那么家长就可以让他把书拿出来，以及相关的错题拿出来再复习一下，而不是一味地批评他“为什么你最近又考这么差”。</p>
+      <p>然后第二个就是，我们班孩子其实蛮听话，上课的专注听讲其实还是比较好的。但是会出现一部分就是我们班成绩比较好、能力比较好的一部分同学，就觉得他觉得课堂时间我要更高效——什么意思？他比如说在上英语课，他可能就会把外面英语补课的东西放在桌上。觉得老师在讲很基础的，OK 我可以写，我可以写我课外的知识，他觉得节约时间了嘛，毕竟其实时间是蛮紧张的。但是呢，这样为什么不好？那么我作为也已经教了十几年化学的一个老师，我自己空中课堂也会去学习。那么空中课堂学习，那这个课其实我可能听过两三遍了，但可能我想再学习的时候，我手头可能在做别的事情，比如说我也在刷题。但是这个时候我想到某个关键的节点的时候我想听，但其实这时候我是跟不上的，就我也意识不到那儿其实是重点了。所以希望家长回去跟孩子们说，就算比较简单的知识，那你就当脑袋放空一下嘛，我就听着，起码我能知道什么时候开始要讲比较重要的内容，我要跟进去了。而不是可能他钻研在某一道题里面他忘记了，然后突然抬头发现：“哎，这个地方我其实听不懂的。”那其实他的环节落下了之后，他可能就跟不上了。我们班有些孩子会有这样一个问题。</p>
+      <p>那么还有，那么其实孩子们现在课间休息的时间也不多，他们要过关，然后很多孩子其实会有一个就是可能带了很多的题目来，然后在那边刷题。那么我一直跟他们说，我说你们课间休息一下，可能去看看外面的绿植啊什么的，他们也不愿意。那就可以跟家长们、跟孩子们说就劳逸结合一下、劳逸结合，就是用眼的时间还是太多了。OK。所以也就是说，我们其实还是要回归课堂：课堂是主食，外面的都是点心，这是第一个。</p>
+      <p>好，然后呢，那我们说我们班的孩子其实都是一个学习能力还是比较不错、然后学习习惯比较好的。那比如说家长其实你想给他一些资料，但是呢可能你给的资料未必是质量比较好的。那你怎样去在不同的学科中找到合适的资料，其实是很难的。作为我化学老师，我去网上筛选考卷的时候，比如说筛选题目的时候，其实也要很长时间，那家长肯定在这方面不可能花这么多时间。而且单学科就要花很长时间。所以你哪里有非常好的资料呢？那就是拓展群。我们班很多同学都进了拓展群，在我们班在拓展群，每周五它会发这个拓展题啊，这都是备课组老师们精心挑选的题目。那么如果你的孩子学有余力，可以去做这上面的题目。这上面的题目一定比你自己找的所谓的专题复习更有针对性。然后我也去看过我们班孩子在这上面的完成率，其实不是很高的，其实不是很高的，家长也可以看一看。那比如说如果你现在没有这么多时间给孩子做，那你可以寒假给孩子做嘛。比如说就某个学科，也不用所有学科，因为没这么多时间。然后当你上传完答案之后，你会看到详细的解析过程。然后有问题，老师们也是欢迎孩子们去问他们问题的，课间都让孩子们来问的，但我们班来问的比较少。至少我化学上没有，我不知道其他学科上有没有。OK，这是这个。</p>
+      <p>好，然后再给家长们看一下孩子们一天在学校的流程。其实听完这个，可能家长回去要给孩子们很多压力的，那我想给家长们看看，其实孩子基本 7:20 已经在教室了。然后 7:20 到 30 就是一个收作业。然后他们的学习时间几点开始？7:30 就开始了，7:30 就开始了啊。然后呢，啊 7:30 开始早自习，休息可能最多 10 分钟，好，然后第一节课。第一节课 40 分钟，课间有 15 分钟，啊课间有 15 分钟，然后他可能要过关。然后第一节课上完就做操了。啊做操上上……我们在三楼，上上下下其实也蛮累的。然后第二节课、第三节课、第四节课，啊然后好不容易有个午休时间。好，差不多吃饭他们吃挺快，大概 15 分钟，噔噔噔又跑上来了。然后稍微可能还会抓几个老师去过过关，OK，然后午自习开始了。我虽然午自习没有用这个统一红色来标记，但午自习我们班其实都上课的，连过关的都很少，对吧？那他们已经高强度一上午了，然后下午又开始了。啊 1 点钟又开始了。好，连着两节课中间 15 分钟，OK，好不容易有个所谓的大课间——那大课间，嗯他去运动的，要去哪里？要去楼下。又爬三楼下去，然后做一个什么操。啊我跟他们说你们就当活动筋骨，防止腰椎间盘突出、腰肌劳损，我班都有了啊。所以呢他们做完了，OK，然后噔噔噔又跑上来，啊开始第七节课。好，课间休息，然后第八节课。然后就是灰色的就是晚自习，晚自习结束才放学。</p>
+      <p>那家长会发现其实孩子在学校的时间差不多已经 11 个小时了。其实如果真正的，比如说上课认真听讲，其实他的脑袋那时候已经很累了，对吧？然后你还要回到家吃饭，你吃饭的时候可能还要问他：“哎哟今天在学校学得怎么样啊？有没有考试啊？”你还要给他压力。我相信因为我们班家长还都是挺关心，肯定要这样问的。搞得他吃饭嘛也不香，也不愿意跟你多说，这就是我们班可能孩子一个现状。那么他们我经常说：“你们放松一下嘛，马上要周末了。”“周末有什么开心的啦！”我说为什么？啊他们在学校已经这样了啊，然后呢就已经没电了，OK，回到家，爸爸妈妈又要开始督促他：“啊，你好做作业了啊！”好，然后呢啊每天就这样，两眼一睁，啊干到熄灯。啊，然后呢，今天辛苦也没关系，明天也好不到哪里去。OK。好，然后呢，忙完这一阵还有下一阵，就是学校这五天干完了，他们的周末还要辛苦。所以其实就是你想想看，如果是你，你在这个高压的状态下，其实我觉得我自己的效率都没有这么高。因为我常年在、现在我其实很期待周末的，为什么？周末我是可以放松的，但是孩子们是没有办法放松的。</p>
+      <p>所以我希望跟家长们沟通的事情就是说，因为我们班周一的上课效果也渐渐地没有以前这么好了。那么可能就是因为周末的时候，家长们给孩子报了很多课、科目，那可能有报三门的，有报四门的。那我说了，孩子们其实没有这么多时间自己消化的。首先第一个他对于学科知识就要去消化，因为打底就半天，这是复盘的时间，不是做作业的时间。对吧？所以希望家长们可以合理地给他规划一下，到底哪门学科还要去精进一下，而不是所有学科都铺开。</p>
+      <p>好，然后面对初三的孩子们，希望家长可以关注一下孩子的一个学习过程、学习过程。OK，然后就刚刚我说的，你吃饭的时候就不要跟他聊学习，跟他聊聊在学校有没有发生比较有趣的事情啊等等，或者你跟他分享一下你单位里比较开心的事情，或者社会新闻上你发现的比较开心的事情跟他分享一下，就尽量让他有一个比较轻松愉悦的一个环境。</p>
+      <p>OK，然后呢，因为成绩其实是会有起伏的，就像刚刚那个教导处的老师给大家分享，我们其实最后中考考进前 30 的孩子，在前几次大考中他也未必在前 30，对吗？所以其实孩子成绩有起伏很正常，他比你还焦虑、还紧张。对吗？所以我希望你给他的是减缓他的焦虑和紧张，而不是你去问：“你怎么名次掉了这么多名啊？为什么？哪里有问题？来来来我帮你分析。”你要让他自己分析，或者说是不是他睡眠太少？因为我们班有些同学上课有出现打瞌睡的状态的，然后最近 12 月了又开始病毒开始流行起来了，我们班已经倒了一两个了。OK。</p>
+      <p>好，然后呢，因为我们马上到第二学期或者到一模了——还有两周就一模了——很多孩子其实是非常紧张的一个状态。然后我们班家长也会发现我们班其实有一些情绪波动比较大的孩子的。那么其实在我跟家长的沟通中是发现，其实在前期家里就发现一些小问题，但是可能家长觉得我也很忙，他不好意思跟我说。那么然后就发展到比较严重，可能就不来校了。那就是说，如果孩子这段时间到中考前面，家里有稍微的波动，没关系，你可以跟我联系的，我们双方一起合力帮孩子解决现在的困境。我们是站在一个战线的，而不是我们在对立面的，因为小朋友的情绪的波动肯定是慢慢出现的，而不是一下子爆发的。</p>
+      <p>啊，那么然后其他就是希望家长能够给孩子就是精神后盾，也是刚刚我们校长、教导处的一些老师们给大家的一些建议了，我这边也就不赘述了、也就不赘述了。那么主要其实我们家长现在能做的其实很有限，就是保证他们穿暖、吃饱，然后他如果有压力的时候，你帮他缓解一下压力、帮他缓解一下压力，然后有问题我们及时沟通。哦。然后呢，因为我们马上就要到一模考试了，对于我们班的孩子来说，一模考试其实是非常重要的一次机会。为什么？因为在中考难免有些孩子可能太紧张，发挥不出来。那么如果他的一模、二模成绩比较好，在中考考完那一周，我们有个学校市重点的自招的。那么自招的门槛是什么？它的入场券是什么？就是你一模、二模在学校的点位。所以只要你一模、二模其实点位还不错，那个学校会给你入场券，你再去参加他们的一轮的面试也是有机会的。我们学校也有很多小孩子是通过这样的一个渠道，入的那些市重点比较好的学校的。所以就是家长们也帮孩子调整好心态了。OK。那么然后有问题我也欢迎家长们可以单独跟我联系。好，那其他也就不跟家长们分享了，也挺晚了。</p>
+    </div>
+  </div>
+</article>
+<article class="transcript-item">
+  <div class="transcript-header" onclick="toggleTranscript(this)">
+    <div class="transcript-title-group">
+      <span class="transcript-index">#08</span>
+      <span class="transcript-title">教导处升学及点位分析</span>
+      <span class="todo-tag tag-blue">集中会议 &#183; 教导处老师</span>
+    </div>
+    <div class="transcript-actions">
+      <span class="transcript-count">约 6768 字 · 08_教导处升学及点位分析.txt</span>
+      <button type="button" class="btn copy-btn" onclick="copyTranscript(this, event)">📋 复制原文</button>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="transcript-body">
+    <div class="transcript-note">💡 背景说明：本段为全年级家长集中会议发言，系统讲解体育免考政策、上海中考三大招生批次、时间节点、升学数据及成绩点位图分析方法。</div>
+    <div class="transcript-raw-content">
+      <p>这段时间里面啊，我们的学生一定要保证自己的一个安全，啊避免一个运动受伤。因为一旦受伤以后，虽然啊我们现在其实从政策来说的话，他是可以申请免考的，但是申请免考的话，他 15 分里面只能拿 9 分，这个一定要注意。而且，啊这两年啊，其实区里面对于这个免考的这个考核的要求啊越来越严格，对吧？所以，啊接下去呢，大家一定要让学生注意安全，啊因为还有好几个月，对吧？</p>
+      <p>那还有一个刚刚我们孙校长也讲到了，就是我们这边的、嗯体育老师这边啊，其实也非常欢迎我们的学生啊，除了日常的我们集体的一个体育课以外，其实在课余时间，他也可以比如说我有什么项目比较薄弱的啊，也可以去找我们体育老师，啊去让他进行一个指导或者训练，对吧？</p>
+      <p>那了解了我们一个分数的构成啊，那我们接下去再来看一下一个录取的方式。那其实中考啊，最后录取看的不只是一个总分，啊它还要结合我们的一个志愿填报和一个招生批次。那现阶段啊，我们本市的高中招生呢主要分为三个批次：</p>
+      <p>第一块，自主招生。那这里呢又分为两块：一块是高中的自主招生，另外一块是中职校的自主招生。那高中自主招生里面啊又分为三块：第一块，市实验性示范性高中、市特色普通高中的自招，也就是我们说的市重点的自招；那第二块，是我们优秀体育学生和艺术骨干生的自招；那第三块，就是国际课程班。那第二，下面一部分是中职校的自主招生，那这就是我们常说的啊第一个，中本贯通，还有一个是五年一贯制和中高职贯通，那最后一个是中职校的提前招生。那这些统称都叫自主招生。</p>
+      <p>那第二块就是名额分配综合评价。那这里主要是一块是名额分配到区，那另外一块就是我们的名额分配到校。那名额分配到区的话，其实说到底就是什么？区层面的一个竞争；那名额分配到校，就是校层面的一个竞争。那这边的话像我们学校过去的几年基本上啊，名额分配到校的名额大约在 25、6 个上下，啊大家可以知晓一下。</p>
+      <p>那第三块呢是关于统一招生。那这边的话就是两块：一个是 1 到 15 志愿，另外一个是补填的这个征求志愿。</p>
+      <p>那这里也提醒各位家长啊，就是招生政策我们一定要以市教委、啊市教育考试院或者区招考机构的一些官方的发布为准，不要去听、啊轻信那些所谓的内部消息，也不要去转发一些未经啊我们就是证实的一些消息。那我们志愿填报的时候呢也有明确的一个规则和流程，对吧？那到时候我们学校啊也会组织我们专门的培训和指导，希望大家能够准时地参加。</p>
+      <p>那讲到我们这边啊，可能很多家长就会问啊，那我们接下去到底该准备些什么？或者说接下去我们整个流程到底是怎么样的？那我们来看一下，到目前为止其实 2027 届的报名时间呢已经确认了啊，那其余的像考试啊、志愿填报啊或者录取的这些安排，其实我们还是要后续以市教委、市教育考试院的一些发布的通知为准，啊暂时都还没出来。</p>
+      <p>那下面呢我就列出一些时间点啊，供大家提前来规划参考啊。那首先就是刚刚讲了，一个我们已经明确的一个时间点，就是关于报名时间点：那明年的 2 月 24 号到 3 月 2 号期间啊，那学生网上报名和信息确认，那基本就是我们下学期开学上来，那就是做这个事情了。那到 5 月的 6 号、7 号，会有一个学生的补报名。那这边啊也提醒一下啊，就是报名的这个信息啊直接影响到学生最后的考试资格，所以在这个过程中，大家务必要谨慎。如果遇到什么问题呢，也可以与我们班主任或者与我们教学部门进行一个沟通，对吧？</p>
+      <p>那其次我们再来看一下，是下学期的一个专项的考试和招生节点。当然这边注意一下，这个不是今年的啊，我只是拿往年的来做个举例，啊因为今年的政策都还没下来啊。那按照我们往年的一个大致的流程，大家可以了解一下：基本上我们是在 4 月的中旬左右，啊只能说左右，因为到时候具体是要去抽签的啊，我们就是中考的体育测试；那到 4 月的中下旬的时候呢，就是刚刚说的理化操作以及外语听说测试的模拟；那模拟完了以后，过了大概一个月不到吧，到 5 月中旬的时候，就是正式的考试；那到 5 月的中下旬，那基本上就是中职校的一个自主招生的面试就开始了，那紧接着啊，我们也会公布啊高中自主招生的一个计划方案、名额分配到区的一个招生的计划。</p>
+      <p>那来到 6 月，啊那就是我们学业考试志愿填报的一些事项了。那这里呢，内容更多啊，那我就以我们上一届就是 2026 届为例啊。那基本上大家可以看到啊，嗯像我们 26 届的话，6 月 20 和 21 号两天啊，初中学业水平考试就是中考；考完以后休息一天，啊从隔一天以后，23 到 26 立马进行志愿的一个网上的填报；那填报完以后，立马就是一个什么？志愿的书面的确认；那大概确认好以后啊，中间会隔一段时间，啊像我们这届的话到 7 月 4 号中考查分，查完分以后立马是一个什么？成绩的复核申请；然后在 23 号这一天啊，查询最后的录取结果，对吧？如果没有录取的，那就是后面紧接着一个征求的志愿。</p>
+      <p>那看完这些啊，大家可能也已经发现，就下学期开学上来其实事情已经一件接着一件，对吧？我们就是开学上来就是报名工作。那中考看上去啊离我们现在大概还有……有的说还有半年时间，对吧？但是其实我们早就已经进入了一个前期的准备流程了。那同样啊，其实对学生来说，真的啊，初三中考也近在眼前了，我们的学习时间也真的不是很多。尤其到下学期开始啊，真的下学期开始上来以后，学生想要去专心地学习，那就更不容易了，对吧？</p>
+      <p>那了解完啊整个流程，那接下去大家肯定会关心我们的一个升学形势，那这也是我今天要重点讲的一个话题。那 2027 届啊是我们上海中考改革全面落地的一届，啊无论是题型设计还是录取规则都有一个较大的调整。那从数据来看啊，本市中考人数近几年呢持续一个增长：2025 届啊上海的参考人数大约是在 12.7 万人；那上一届 2026 届 13.8 万人；那今年啊现在因为数据还没公布出来，但是呢按照我们现在的就读人数的话，那经过测算，今年可能会超过 16 万人。大家想象一下啊，去年 13.8 万人，今年可能会到 16 万多。那虽然啊近些年啊本市呢新增了多所高中啊，大约有 53 所高中，包括我们的市实验性示范性高中的名额分配比例也在逐年的提高，但是大家一定要知道，我们优质高中的竞争只会更加激烈。</p>
+      <p>当然也有人可能会说：“哎，那我不读高中，对吧？我读中职校。”那我这里也告诉大家一个比较残忍的现实：2025 届啊浦东新区最后未被录取的学生大约有 4000 人左右。当然上一届 2026 届这个数据我这边不是很清楚，但是在我们学校啊，最后要进行一个征求志愿的人数是 23 个人。那大家可以看一下啊，那他们说到征求志愿，啊最后上面公布的计划数我们可以看一下啊：第一个是高中的，是浦东新区这边的，我们重点看这个计划的人数，我大概数了一下、算了一下，300……300 个名额多一点。那再看这个学费啊，基本都是民办学校，所以非常昂贵的啊。那同时啊，就是外区的啊这个人数就更少了，几十个人，加起来还是 300 多个名额。那加上啊我们的中职校，对吧？这边大概百来个名额吧，加起来 400 多个名额。你想象一下，我们光我们学校要填这个志愿的是 23 个人，浦东新区大几千人，对吧？抢这三四百个名额，想象一下啊。所以届时啊，无论是你选择的范围还是录取的几率有多大，大家可以自己考量一下。</p>
+      <p>当然这边还有两个变化啊，值得我这边说一下：一个呢其实刚刚大家也看到了，就是从去年开始，这个志愿征求志愿的填报，它的范围啊不仅是在浦东新区，对吧？刚刚也有一部分学校是我们的外区，当然计划名额不是很多，对吧？那这说明我们的升学渠道在拓宽，但是是不是也从个侧面告诉我们，可能浦东新区这边，啊它的一个招生的缺口，可能确实需要外区来补足，对吧？说明这个竞争越来越大了。还有一个就是像中职校的一个招生形势的变化：其实前些年啊，就是我们这边的中职校还会经常来我们中学这边啊做一个宣传啊什么之类的，但是这两年啊基本上已经看不到了。那包括啊现在我们基本上有些、啊部分的中职学校啊还会划定了一个录取分数线，那像去年的话大约啊在……啊不是中职啊，是那个中专啊，中专学校它划定了一个录取分数线，那像去年大约在 400 分左右。所以说好的中职学校和专业竞争同样不小。</p>
+      <p>当然啊，我把这些情况摆出来，不是说为了给大家制造焦虑，而是希望各位家长啊对这个形势有一个清晰以及客观的认识。刚刚也讲到了，我们 2027 届的学生的考生呢，可能啊基本上会比 26 届增加超过 2 万人，那意味着我们的毕业升学的选择肯定也会更加的紧张。那对孩子而言对吧，升学其实没有天然的一个保底，每一条通道最终都需要用分数去争取。</p>
+      <p>那说到分数啊，那我们如何来看待我们这个分数、这个成绩呢？那这边啊首先想跟大家形成一个共识啊：各位家长你在关注孩子成绩的时候，啊我们重点要去关注孩子的一个层次，而是淡化他的一个分数还有名次。那为什么我这么说啊？因为其实大家都知道，我们每次考试的难度是不一样的，这个分数肯定也是一个上下的一个幅度的波动。所以你单去看一次考试的成绩，分数也好，哪怕是名次啊，它其实它的意义都是有限的，对吧？</p>
+      <p>那以 2026 届为例啊，我统计了我们 26 届啊他们最后四次的考试啊，我发现啊最后在年级前 30 名中啊，这四次考试全部保持在年级 30 名的同学只有 15 人次。啊那三次保持在年级前 30 名的话，10 个人次；两次保持在年级前 30 名的，7 人次；啊有 16 位同学只有一次保持在年级前 30 名。所以啊我们大家就可以知道，就是我们考试的一个正常的一个小幅的波动是一个正常现象。那我们更该关注的就是孩子在年级中到底是一个怎样的相对位置，我记住了啊，是一个相对位置。</p>
+      <p>那我们如何才能去了解这个相对位置呢？就是我接下去要给大家看的点位图。那这个大家不用拍啊，因为这就是我们本届的，我只是拿它做一个样张，好吧。大家看一下啊，这里呢我们左边就是纵向的一个年级总分排位的一个百分位，啊从年级的前 2.5% 一直到年级的前 80%。那这边呢我也透露一个数据啊，其实过去几年啊，我们学校基本上啊超过 80% 的学生中考成绩最终都能达到普通高中统一招生录取最低投档分数线。当然啊，这个也需要说明一下，这个投档最低分数线啊，啊其实跟我们最后的录取分数线还是有差别的啊，那个录取分数线肯定还要高很多，对吧？</p>
+      <p>那当然我们看了这个百分位这个以后呢，我们再来看往右边看，那分别是各科的一个参考分以及总分。那从左向右依次是语文、数学、英语、物理、化学、跨学科、历史、道法以及总分。那接下去呢我们就以总分啊这个作为锚定点，对吧？然后再看孩子他处于哪个档次。比如说，假设有位学生他的总分在 540 的话，就是什么？前 2.5%，对吧？那确定了这个锚定点以后，我们再来对比啊他的每科的分数跟我们这个参考分的一个差距。那如果他是高于这个参考分的，那他就是什么？就是他的优势学科；那如果他是低于参考分的话，那就是什么？可能这个学科相对比较薄弱。</p>
+      <p>那我这边举个例子，好吧。比如说我以这个“甲同学”为例。他在这次考试里面啊考了 533 分，对吧？那按照我们这个点位图来看，我们说先锚定他的总分 533，那对应这一条，它基本上属于我们年级前 10% 的水平左右，大家可以看到啊。那接下去我们怎么看呢？我们再来看甲同学各个学科的分数：比如说他的语文分数是 131，那我们可以看到，他的语文分数是高于他的这个定位的——年级前 10% 定位，来到了年级前 5%，对吧？那我们这边就可以确定，甲同学他的语文就是他的一个优势学科。那同样的，我们可以看到这位甲同学，他的物理啊 68 分啊，远高于他的那个参考分 64 分，而且你还看到，比这个前 2.5% 的 66 分也高，所以这个物理肯定是甲同学啊最优的这门学科了，对吧？</p>
+      <p>当然我们也可以看一下啊这边的英语 120 分……啊他是 121 分，那定位的话基本应该是在前 15% 左右。那这边可以看到，其实他的英语是略低于他的什么参考分的。那这边我们是不是定义为说他的英语是弱势学科呢？这边呢我也解释一下，其实也不算是。为什么？大家可以如果你有兴趣可以算一下：如果我把这个参考分这边的语文、数学各参考分全部加起来，这个总分是远高于我这个 533 总分的，对吧？为什么？很简单，因为一个学生，他每门课对吧都是年级几十名的话，他的总分肯定是高于年级前 10 名的。所以其实这边像英语学科也好，包括我们这边的比如说我们往下看，像这个化学，啊甚至我们这个道法啊，虽然它好像跟参考线在以下，但其实它还是相对一个比较、它的正常水平，没有是落太多。</p>
+      <p>反而是我们看一下它的什么学科啊？比如说它的数学：122 分，基本上是在年级前 35% 左右，啊远落后于它的这个正常的它的这个参考分数线，对吧？落后了十几分啊，大家可以看到啊。那他的数学肯定是他一个特别弱势的学科，对吧？那同样的，跨学科已经在年级前 35% 以外了。当然这边也解释一下，因为跨学科可能因为分数就 15 分嘛，差一分可能会差很多，他可能多考那一分就上去了对吧？那包括历史，你看一下，同样的。所以像数学、跨学科、历史这三门学科，这位甲同学就是他的一个什么？弱势的学科。</p>
+      <p>那这样一参照我们就可以发现，这位甲同学的优势在哪里？啊优势应该在什么？语文和物理；弱势呢是在数学、跨学科、历史，对吧？那这一旦这个确认好以后，那我们后续的方向就明确了。我们很简单：第一个，我们要保住他的什么？强势的学科；那第二个，我们一定要去提升他底部的学科。为什么这么说？大家一定要明白啊，对于大多数孩子来说，底部的学科的提升的空间是最大的！就是你让他这个时候去提高物理，他基本上已经没潜力了，我跟您说实话，他已经考 68 分了，对吧？但是他的其他学科——数学、历史、包括跨学科，这些学科因为他的可能它的分数不是很高对吧，所以它的提升的空间是更大的。所以以后大家就可以参考这样一个点位图啊，去分析一下我们各自孩子他到底现在是一个怎样的状况，哪些学科是他的优势学科，哪些学科是他的弱项，需要我们后面更要去补足的。</p>
+      <p>那当然啊，作为学校的教学部门啊，那我这边也向各位家长承诺啊，那初三肯定是我们最关键的一年对吧？那学校一定——刚刚我们校长也说了，我们一定会把我们最好的教学资源放在每一个初三孩子的身上。那下一阶段的话啊，我们学校层面啊也会努力做好以下几件事情：</p>
+      <p>第一个，开始我们这个、啊进行我们这个什么？系统化的复习。那按照一个基础复习、专题突破、啊综合模拟的一个节奏推进，帮助我们孩子把我们这个零散的知识啊，逐渐连成一个体系。<br />那第二个呢，我们也会开展一些专项的能力训练，因为刚刚讲了，像外语听说测试、理化实验操作以及体育测试，这些专项考试都是在 6 月中考之前的，那我们要在这之前啊把他们的专项去训练好，对吧？争取把这些该拿的分数先稳稳地拿住。<br />那第三个啊，我们当然也会开展一个个性化的辅导，对吧？那我们会根据不同的学情啊，比如说这个学生基础比较薄弱的，那我们会加强一些基础知识的过关；那同样的，对一些学有余力的学生啊，那我们会提升一个拓展，那让不同层次的学生都有进步的空间。</p>
+      <p>当然啊，这边学校层面啊也希望各位家长啊也能配合我们做好以下几件事情：</p>
+      <p>第一个，就是与我们的老师保持一个有效的沟通。包括比如说近期孩子比如说假设有些情绪变化，啊或者说近期确实你发现他的什么学习状态不是特别理想，那请你一定要及时与我们的班主任或者任课老师联系，对吧？第二个呢，大家也要啊就是明确一下，就是我们学校布置的各项工作啊，你们也要尽量配合，对吧？<br />那第二个，就是要我们要保障学生日常的一个生活状态。刚刚我们校长也讲了，对吧？包括睡眠啊，或者说一些作息啊、饮食啊等等，对吧？因为大家知道，初三这个过程虽然说很快了，其实还有半年时间对吧，那他最后拼的就是耐力和稳定性。如果你身体跟不上，那最后他在学习效率肯定也是无法跟上的。<br />那第三个，我们刚刚校长也讲到了啊，对吧，就是我们要给予孩子一个情绪的支持。真的，其实现在啊真的，其实说实话，我每天都在看我们学生，尤其这些孩子啊，每天真的基本上是天蒙蒙亮或者天不亮来到学校，离开的时候天已经黑了，对吧？所以我们……他的学习真的很辛苦啊，所以我们一定要去多肯定孩子的一个努力和进步，那少去做一些横向的比较。当然啊，我们说了该督促的肯定还要督促，对吧？那如果你发现孩子有一些什么厌学啊或者情绪比较低落的时候，同样啊请你及时与我们的班主任、包括我们的心理老师取得联系，甚至我们也可以寻求一些什么专业的帮助。</p>
+      <p>那总的来说，其实就是我们学校啊负责教学、诊断、指导；而希望我们的家长呢，负责配合我们学校啊稳定学生情绪、落实我们学校的一些要求。那只有这样啊，我们的双方的目标达成一致，对吧？节奏一致以后，才能形成一个真正的合力。</p>
+      <p>那各位家长啊，初三呢是一场需要我们耐心和坚持的长跑，那希望我们啊能把我们的焦虑转化为陪伴，啊帮助孩子以一个稳定、健康的状态，迎接我们接下来的中考。</p>
+      <p>那我今天呢就讲到这边，好吧，我们的集中会议到这边也差不多。那接下去呢请我们各位家长有序地移步我们各班的教室，接下去与我们的班主任老师……</p>
+    </div>
+  </div>
+</article>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Fixed Bottom Tab Navigation -->
+  <nav class="bottom-nav" aria-label="底部主导航">
+    <div class="bottom-nav-inner">
+      <button type="button" class="b-tab active" data-target="home" onclick="switchView('home')">
+        <span class="b-ico">🏠</span><span>概览待办</span>
+      </button>
+      <button type="button" class="b-tab" data-target="points" onclick="switchView('points')">
+        <span class="b-ico">📊</span><span>点位自测</span>
+      </button>
+      <button type="button" class="b-tab" data-target="policy" onclick="switchView('policy')">
+        <span class="b-ico">🎯</span><span>考招图解</span>
+      </button>
+      <button type="button" class="b-tab" data-target="subjects" onclick="switchView('subjects')">
+        <span class="b-ico">📚</span><span>各科重点</span>
+      </button>
+      <button type="button" class="b-tab" data-target="transcripts" onclick="switchView('transcripts')">
+        <span class="b-ico">🎙️</span><span>发言原文</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // 1. Bottom Tab Switching
+    function switchView(name) {
+      document.querySelectorAll('.view-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.b-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.querySelector(`.b-tab[data-target="${name}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // 2. Theme Toggle
+    const mThemeBtn = document.getElementById('mThemeBtn');
+    if (localStorage.getItem('ptm_2027_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      mThemeBtn.textContent = '☀️ 日间';
+    }
+    mThemeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('ptm_2027_theme', dark ? 'dark' : 'light');
+      mThemeBtn.textContent = dark ? '☀️ 日间' : '🌙 夜间';
+    });
+
+    // 3. Reader Font Size
+    function setFontSize(sz) {
+      document.documentElement.style.setProperty('--reader-size', sz);
+      localStorage.setItem('ptm_2027_fontsize', sz);
+    }
+    const savedSz = localStorage.getItem('ptm_2027_fontsize');
+    if (savedSz) document.documentElement.style.setProperty('--reader-size', savedSz);
+
+    // 4. Checklist Persistence (shares storage key with Desktop HTML!)
+    const TODO_KEY = 'ptm_2027_todos_v1';
+    function mLoadTodos() {
+      let st = {};
+      try { st = JSON.parse(localStorage.getItem(TODO_KEY) || '{}'); } catch (e) {}
+      document.querySelectorAll('.m-todo').forEach(el => {
+        const id = el.getAttribute('data-todo');
+        const cb = el.querySelector('input[type="checkbox"]');
+        cb.checked = !!st[id];
+        el.classList.toggle('done', cb.checked);
+      });
+      mUpdProg();
+    }
+    function mToggleTodo(el, evt) {
+      const cb = el.querySelector('input[type="checkbox"]');
+      if (evt.target !== cb) cb.checked = !cb.checked;
+      el.classList.toggle('done', cb.checked);
+      const st = {};
+      document.querySelectorAll('.m-todo').forEach(item => {
+        if (item.querySelector('input[type="checkbox"]').checked) st[item.getAttribute('data-todo')] = true;
+      });
+      try { localStorage.setItem(TODO_KEY, JSON.stringify(st)); } catch (e) {}
+      mUpdProg();
+    }
+    function mUpdProg() {
+      const tot = document.querySelectorAll('.m-todo').length;
+      const dn = document.querySelectorAll('.m-todo.done').length;
+      document.getElementById('mProgTxt').textContent = `已完成 ${dn} / ${tot}`;
+    }
+    mLoadTodos();
+
+    // 5. 2027届 Point Data, Tier Card Viewer & Mobile Calculator
+    const TIERS = [
+      { label: '前2.5% (12人)', c: 131, m: 126, e: 136, ph: 64, ch: 48, i: 13, h: 26, p: 27, t: 550.5 },
+      { label: '前5% (24人)',   c: 128, m: 119, e: 134.5, ph: 60, ch: 47, i: 12, h: 25, p: 27, t: 534.5 },
+      { label: '前10% (48人)',  c: 125, m: 112, e: 131.5, ph: 57, ch: 46, i: 11, h: 24, p: 25, t: 518 },
+      { label: '前15% (72人)',  c: 123, m: 108, e: 129.5, ph: 55, ch: 45, i: 11, h: 23, p: 25, t: 504 },
+      { label: '前20% (95人)',  c: 121, m: 103, e: 127, ph: 54, ch: 44, i: 11, h: 22, p: 24, t: 496 },
+      { label: '前25% (119人)', c: 119, m: 98,  e: 125, ph: 51, ch: 44, i: 10, h: 21, p: 23, t: 487 },
+      { label: '前30% (143人)', c: 117, m: 93,  e: 123, ph: 50, ch: 43, i: 10, h: 20, p: 22, t: 477 },
+      { label: '前35% (167人)', c: 115, m: 90,  e: 121, ph: 48, ch: 42, i: 10, h: 19, p: 22, t: 463 },
+      { label: '前40% (191人)', c: 114, m: 87,  e: 118, ph: 46, ch: 41, i: 9,  h: 18, p: 21, t: 450 },
+      { label: '前45% (215人)', c: 112, m: 83,  e: 115, ph: 45, ch: 40, i: 9,  h: 18, p: 20, t: 435 },
+      { label: '前50% (239人)', c: 110, m: 79,  e: 111, ph: 44, ch: 39, i: 9,  h: 17, p: 20, t: 423 },
+      { label: '前55% (262人)', c: 108, m: 76,  e: 107, ph: 42, ch: 38, i: 8,  h: 16, p: 19, t: 411 },
+      { label: '前60% (286人)', c: 106, m: 70,  e: 102, ph: 40, ch: 37, i: 8,  h: 15, p: 18, t: 396 },
+      { label: '前65% (310人)', c: 104, m: 65,  e: 95,  ph: 39, ch: 35, i: 8,  h: 15, p: 17, t: 379 },
+      { label: '前70% (333人)', c: 102, m: 62,  e: 89,  ph: 37, ch: 33, i: 7,  h: 14, p: 16, t: 361 },
+      { label: '前75% (358人)', c: 100, m: 57,  e: 81,  ph: 35, ch: 31, i: 7,  h: 13, p: 16, t: 342 },
+      { label: '前80% (382人)', c: 95,  m: 47,  e: 76,  ph: 31, ch: 27, i: 7,  h: 12, p: 14, t: 314 }
+    ];
+    const SKEYS = [
+      { key: 'c', name: '语文', max: 150 }, { key: 'm', name: '数学', max: 150 },
+      { key: 'e', name: '英语', max: 140 }, { key: 'ph', name: '物理', max: 70 },
+      { key: 'ch', name: '化学', max: 50 }, { key: 'i', name: '跨学科', max: 15 },
+      { key: 'h', name: '历史', max: 30 },  { key: 'p', name: '道法', max: 30 }
+    ];
+
+    function renderTierCard(idx) {
+      const row = TIERS[parseInt(idx, 10)] || TIERS[6];
+      let html = '';
+      SKEYS.forEach(s => {
+        html += `<div class="tier-cell"><div class="tier-cell-name">${s.name}(${s.max})</div><div class="tier-cell-val">${row[s.key]}</div></div>`;
+      });
+      html += `<div class="tier-cell total-cell"><div class="tier-cell-name">总分线(635)</div><div class="tier-cell-val">${row.t}</div></div>`;
+      document.getElementById('tierCardGrid').innerHTML = html;
+    }
+    renderTierCard(6);
+
+    function mAutoSum() {
+      let sum = 0, all = true, any = false;
+      SKEYS.forEach(s => {
+        const v = parseFloat(document.getElementById('m_' + s.key).value);
+        if (!isNaN(v)) { sum += v; any = true; } else { all = false; }
+      });
+      if (all && any) document.getElementById('m_t').value = sum;
+    }
+
+    function mFindIdx(key, val) {
+      for (let i = 0; i < TIERS.length; i++) if (val >= TIERS[i][key]) return i;
+      return TIERS.length;
+    }
+
+    function mRunDiag() {
+      mAutoSum();
+      const tVal = parseFloat(document.getElementById('m_t').value);
+      const out = document.getElementById('mDiagOut');
+      if (isNaN(tVal) || tVal <= 0) {
+        out.style.display = 'block';
+        out.innerHTML = '<span style="color:var(--rose);font-weight:700;">请输入总分或8门单科分数后再点击诊断。</span>';
+        return;
+      }
+      const tIdx = mFindIdx('t', tVal);
+      const anchor = tIdx < TIERS.length ? TIERS[tIdx].label : '前80%以外(<314分)';
+      if (tIdx < TIERS.length) {
+        document.getElementById('tierSelect').value = String(tIdx);
+        renderTierCard(tIdx);
+      }
+
+      let tip = '';
+      if (tVal >= 534.5) tip = '🌟 处于<strong>前5%名额分配到校及市重点自招核心圈</strong>！';
+      else if (tVal >= 477) tip = '🎯 已达<strong>区重点（陆行中学前32%）安全达线区</strong>！';
+      else if (tVal >= 463) tip = '⚡ 紧贴<strong>区重点（陆行中学前32%）临界区</strong>，补弱即可稳进！';
+      else if (tVal >= 314) tip = '📌 处于<strong>普高最低投档参考线(前80%)内</strong>，抓底部弱科提分最快！';
+      else tip = '⚠️ 低于前80%参考线(314分)，请狠抓各科基础背默过关！';
+
+      const strong = [], weak = [];
+      let rows = '';
+      SKEYS.forEach(s => {
+        const v = parseFloat(document.getElementById('m_' + s.key).value);
+        if (isNaN(v)) return;
+        const sIdx = mFindIdx(s.key, v);
+        const sLbl = sIdx < TIERS.length ? TIERS[sIdx].label.split(' ')[0] : '80%外';
+        const ref = TIERS[Math.min(tIdx, 16)][s.key];
+        const diff = sIdx - tIdx;
+        let cls = 'tag-blue', st = '正常';
+        if (diff <= -1 || (tIdx === 0 && sIdx === 0 && v >= ref + 2)) { cls = 'tag-emerald'; st = '优势'; strong.push(s.name); }
+        else if (diff >= 2) { cls = 'tag-rose'; st = '底部弱科'; weak.push(s.name); }
+        rows += `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--border);">
+          <span><strong>${s.name} ${v}</strong> <span style="color:var(--text-muted);font-size:12px;">(同档线${ref})</span></span>
+          <span><span class="tag ${cls}">${sLbl} · ${st}</span></span>
+        </div>`;
+      });
+
+      out.style.display = 'block';
+      out.innerHTML = `
+        <div style="margin-bottom:8px;"><strong>📍 总分 ${tVal} → 【${anchor}】</strong><br />${tip}</div>
+        ${rows}
+        ${(strong.length || weak.length) ? `<div style="margin-top:8px;line-height:1.6;">
+          🟢 <strong>保优势：</strong>${strong.length ? strong.join('、') : '无明显超前科'}<br />
+          🔴 <strong>重点提底部弱科：</strong><strong style="color:var(--rose);">${weak.length ? weak.join('、') : '各科均衡'}</strong>
+        </div>` : ''}
+      `;
+    }
+
+    function mClearDiag() {
+      SKEYS.forEach(s => { document.getElementById('m_' + s.key).value = ''; });
+      document.getElementById('m_t').value = '';
+      document.getElementById('mDiagOut').style.display = 'none';
+    }
+
+    // 6. Subject Pill Filter
+    function mFilterSubj(subj, btn) {
+      document.querySelectorAll('#mSubjPills .m-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.m-subj-card').forEach(c => {
+        c.style.display = (subj === 'all' || c.getAttribute('data-subj') === subj) ? '' : 'none';
+      });
+    }
+
+    // 7. Transcripts Accordion, Copy & Search
+    function toggleTranscript(headerEl) {
+      headerEl.closest('.transcript-item').classList.toggle('open');
+    }
+    function toggleAllTranscripts(open) {
+      document.querySelectorAll('#mTranscriptList .transcript-item').forEach(el => el.classList.toggle('open', open));
+    }
+    function copyTranscript(btn, evt) {
+      evt.stopPropagation();
+      const body = btn.closest('.transcript-item').querySelector('.transcript-raw-content');
+      const txt = Array.from(body.querySelectorAll('p')).map(p => p.textContent).join('\n\n');
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '✅已复制';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+    }
+
+    const mSearch = document.getElementById('mSearch');
+    const mSearchClear = document.getElementById('mSearchClear');
+    const mSearchInfo = document.getElementById('mSearchInfo');
+
+    function mClearMarks(root) {
+      root.querySelectorAll('mark').forEach(m => {
+        const p = m.parentNode;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+      });
+    }
+
+    function mHighlight(root, regex) {
+      let cnt = 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(n) {
+          if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const t = n.parentNode && n.parentNode.tagName;
+          return (t === 'SCRIPT' || t === 'STYLE' || t === 'BUTTON' || t === 'MARK') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(tn => {
+        const txt = tn.nodeValue;
+        regex.lastIndex = 0;
+        if (!regex.test(txt)) return;
+        regex.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let last = 0, m;
+        while ((m = regex.exec(txt)) !== null) {
+          if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+          const mk = document.createElement('mark');
+          mk.textContent = m[0];
+          frag.appendChild(mk);
+          cnt++;
+          last = regex.lastIndex;
+          if (!m[0].length) regex.lastIndex++;
+        }
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        tn.parentNode.replaceChild(frag, tn);
+      });
+      return cnt;
+    }
+
+    function mRunSearch(val) {
+      if (typeof val === 'string') mSearch.value = val;
+      const q = mSearch.value.trim();
+      mSearchClear.style.display = q ? 'block' : 'none';
+      const listEl = document.getElementById('mTranscriptList');
+      mClearMarks(listEl);
+      if (!q) { mSearchInfo.style.display = 'none'; return; }
+
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const rx = new RegExp(esc, 'gi');
+      let total = 0, docs = 0;
+      listEl.querySelectorAll('.transcript-item').forEach(item => {
+        const c = mHighlight(item.querySelector('.transcript-raw-content'), rx);
+        if (c > 0) { item.classList.add('open'); total += c; docs++; }
+        else { item.classList.remove('open'); }
+      });
+      mSearchInfo.style.display = 'block';
+      mSearchInfo.textContent = `共在 ${docs} 段发言中找到 ${total} 处“${q}”`;
+      const first = listEl.querySelector('mark');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    let mTimer = null;
+    mSearch.addEventListener('input', () => {
+      clearTimeout(mTimer);
+      mTimer = setTimeout(() => mRunSearch(), 180);
+    });
+  </script>
+</body>
+</html>
